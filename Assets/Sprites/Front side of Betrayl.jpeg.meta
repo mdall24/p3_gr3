@@ -1,0 +1,1262 @@
+fileFormatVersion: 2
+guid: 8e1469d13e12b2f4584b46576107b72b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5934383812295936525
+    second: Front side of Betrayl_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20000
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Front side of Betrayl_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3536
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a4ab4b2aa2b5250800000000000000
+      internalID: 5934383812295936525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_1
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 3536
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 561f78aad49c87546a9643bc15b60b23
+      internalID: 1713775811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_2
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 3536
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4a05e8843926364bb249ea590817b01
+      internalID: -1840309319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_3
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 3536
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff926f0f4d1d43247b31698a5dbdb28d
+      internalID: 1898572297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_4
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 3536
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ee4c09d731f3dd43806e18c5f54926b
+      internalID: -190730623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_5
+      rect:
+        serializedVersion: 2
+        x: 2945
+        y: 3536
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14c77ad222b2bb64a81596f6086fa11e
+      internalID: 342116629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_6
+      rect:
+        serializedVersion: 2
+        x: 3534
+        y: 3536
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bbe61ac8bb1ea74ba131944bd3c548b
+      internalID: -7092716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2947
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27966cd76a14f304eb182e76c4936528
+      internalID: -1869920362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_8
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 2947
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64b6602e382999c4daa5c0670c515bb8
+      internalID: -1636444556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_9
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 2947
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ff957db44b9d4442a872e8437d96bc2
+      internalID: 430068067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_10
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 2947
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15c220921bc15ce45be23d484a5788b9
+      internalID: -1280993583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_11
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 2947
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4270563cc93adb47a1f36120641f60d
+      internalID: 1807377844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_12
+      rect:
+        serializedVersion: 2
+        x: 2945
+        y: 2947
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b9031bb5b26c2747bad8f748093f02c
+      internalID: 968399663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_13
+      rect:
+        serializedVersion: 2
+        x: 3534
+        y: 2947
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16460e0a56063e84ba541eb2c7e2ac2b
+      internalID: 1336415003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2358
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f68f4e3da2280748b51fca2f538ab11
+      internalID: -1902058405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_15
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 2358
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00f71c4ecf7109f4aa9d937aa028e8b9
+      internalID: -1159035100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_16
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 2358
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c510d42d118616a489080ce1e6365955
+      internalID: 1072559971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_17
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 2358
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2bfb8e94c9df414689fae4b51b4c56a
+      internalID: -1342600116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_18
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 2358
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d38343d4a9d704240a76d146f21d4cb1
+      internalID: 1881309172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_19
+      rect:
+        serializedVersion: 2
+        x: 2945
+        y: 2358
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7d575aa11ab7c3468cf23d669d09cf0
+      internalID: -198198619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_20
+      rect:
+        serializedVersion: 2
+        x: 3534
+        y: 2358
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8341cae2fc7b474b9fa69642fdf301c
+      internalID: 1015048401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1769
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fcefee70321de2458dc016f41880d26
+      internalID: 1980191910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_22
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 1769
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 386b5a1ea15960f449f6c12473dd1372
+      internalID: -828332002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_23
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 1769
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41137b7966175424ba862777f361ad77
+      internalID: 842642338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_24
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 1769
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebd135e7a3becaf45b21f3b6a0f01053
+      internalID: -282023409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_25
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 1769
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d36ff2284bfbc34b875261cce0b22e5
+      internalID: 727708285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_26
+      rect:
+        serializedVersion: 2
+        x: 2945
+        y: 1769
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9367713854a2fc447a14f6bdb6cc854f
+      internalID: -640427344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_27
+      rect:
+        serializedVersion: 2
+        x: 3534
+        y: 1769
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d5648df73d97cd4a8992232da82ed8b
+      internalID: -1125576838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1180
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07940542f6112e4409f4d2ae2d0dd632
+      internalID: -1788048843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_29
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 1180
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce24b6239d54e714f9451918e7f1c3a3
+      internalID: 741276568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_30
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 1180
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4aed169c159c4f40baee0ed8fb852b7
+      internalID: -1434548033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_31
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 1180
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0d5526360f9bc4438436c27279e3c5c
+      internalID: -857038097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_32
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 1180
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c03b0ac0e0c600499c6fd6bb3a337e3
+      internalID: -337493946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_33
+      rect:
+        serializedVersion: 2
+        x: 2945
+        y: 1180
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6710dfa6737c1fe4da68a93c18e7f4a4
+      internalID: 1171607737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_34
+      rect:
+        serializedVersion: 2
+        x: 3534
+        y: 1180
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b18499ccb8c8ca049883580f8f4642b4
+      internalID: 286326801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 591
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68659f590001ace4b93a79b55f6d3d5f
+      internalID: 1678571644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_36
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 591
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da16d2642b41e47468895e6e813180f5
+      internalID: -1219743747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_37
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 591
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e041b3e59a45fb2418c16c26b00db439
+      internalID: 58913633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_38
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 591
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2e170c3a00586e4b869673d6ef10846
+      internalID: -1022622051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_39
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 591
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7dcd7ecc425405542b9d4e72ebefe5ba
+      internalID: 349659203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_40
+      rect:
+        serializedVersion: 2
+        x: 2945
+        y: 591
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca2ecf30cea066249ab0681918df6522
+      internalID: -573440412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_41
+      rect:
+        serializedVersion: 2
+        x: 3534
+        y: 591
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96a946779e20e6647b99242e7a75f834
+      internalID: 1833479256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00ea3607dc28f0e4e88f7b2a8bfd9574
+      internalID: 366254851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_43
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 2
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e04d25012211bd4093909b0d2f516ad
+      internalID: 1560244555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_44
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 2
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03d467f7b8159de44a980b46fae66047
+      internalID: -1981775632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_45
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 2
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bd81c72652b8264ba35a8d0baf99733
+      internalID: -1968215301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_46
+      rect:
+        serializedVersion: 2
+        x: 2371
+        y: 2
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d57ff9eab6e97c24d92808f9bfddee0c
+      internalID: -1235474384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_47
+      rect:
+        serializedVersion: 2
+        x: 2953
+        y: 2
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 494d34c7d06d1f84da221719e9060409
+      internalID: 246091622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front side of Betrayl_48
+      rect:
+        serializedVersion: 2
+        x: 3534
+        y: 2
+        width: 589
+        height: 589
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b2493b5313db7645a2a5213561bdf24
+      internalID: 755672924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 45c8e1079ca5427498b50d7e8f47fa3b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":7.0,"y":7.0},"gridSpriteSize":{"x":589.0,"y":589.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Front side of Betrayl_0: 5934383812295936525
+      Front side of Betrayl_1: 1713775811
+      Front side of Betrayl_10: -1280993583
+      Front side of Betrayl_11: 1807377844
+      Front side of Betrayl_12: 968399663
+      Front side of Betrayl_13: 1336415003
+      Front side of Betrayl_14: -1902058405
+      Front side of Betrayl_15: -1159035100
+      Front side of Betrayl_16: 1072559971
+      Front side of Betrayl_17: -1342600116
+      Front side of Betrayl_18: 1881309172
+      Front side of Betrayl_19: -198198619
+      Front side of Betrayl_2: -1840309319
+      Front side of Betrayl_20: 1015048401
+      Front side of Betrayl_21: 1980191910
+      Front side of Betrayl_22: -828332002
+      Front side of Betrayl_23: 842642338
+      Front side of Betrayl_24: -282023409
+      Front side of Betrayl_25: 727708285
+      Front side of Betrayl_26: -640427344
+      Front side of Betrayl_27: -1125576838
+      Front side of Betrayl_28: -1788048843
+      Front side of Betrayl_29: 741276568
+      Front side of Betrayl_3: 1898572297
+      Front side of Betrayl_30: -1434548033
+      Front side of Betrayl_31: -857038097
+      Front side of Betrayl_32: -337493946
+      Front side of Betrayl_33: 1171607737
+      Front side of Betrayl_34: 286326801
+      Front side of Betrayl_35: 1678571644
+      Front side of Betrayl_36: -1219743747
+      Front side of Betrayl_37: 58913633
+      Front side of Betrayl_38: -1022622051
+      Front side of Betrayl_39: 349659203
+      Front side of Betrayl_4: -190730623
+      Front side of Betrayl_40: -573440412
+      Front side of Betrayl_41: 1833479256
+      Front side of Betrayl_42: 366254851
+      Front side of Betrayl_43: 1560244555
+      Front side of Betrayl_44: -1981775632
+      Front side of Betrayl_45: -1968215301
+      Front side of Betrayl_46: -1235474384
+      Front side of Betrayl_47: 246091622
+      Front side of Betrayl_48: 755672924
+      Front side of Betrayl_5: 342116629
+      Front side of Betrayl_6: -7092716
+      Front side of Betrayl_7: -1869920362
+      Front side of Betrayl_8: -1636444556
+      Front side of Betrayl_9: 430068067
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
