@@ -18,12 +18,14 @@ public class TileGenerator : MonoBehaviour
     public int GridOffset = 50;
     public int GridSize = 100;
    
-    private void Start(){   
+    private void Start()
+    {   
         MakeTheMap();
         GenerateStartingTiles();
         GenerateGhostTile();    
     }
-    public void Update(){
+    public void Update()
+    {
         Vector3 MousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         MousePos.z = 0;
         int PosX = Mathf.RoundToInt(MousePos.x);
@@ -62,7 +64,7 @@ public class TileGenerator : MonoBehaviour
             List<TileData> Column = new List<TileData>();
             for (int y = 0; y < GridSize; y++)
             {
-                Column.Add(null); // Populate with placeholder data
+                Column.Add(null);
             }
             Mapping.Add(Column);
         }

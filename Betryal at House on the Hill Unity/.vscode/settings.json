@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Betryal At House On The Hill.slnx"
+    "dotnet.defaultSolution": "Betryal at House on the Hill Unity.slnx"
 }
