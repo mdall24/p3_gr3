@@ -8,6 +8,8 @@ public class TileGenerator : MonoBehaviour
     public TileData[] StartingTiles;
     public GameObject TilePrefap;
     public GameObject LastPlaced;
+    public TileData LastPlacedData;
+    public bool WaitingForPlacement = false;
 
     public GameObject GhostPrefap;
     private GameObject GhostTile;
@@ -17,6 +19,9 @@ public class TileGenerator : MonoBehaviour
     public List<List<TileData>> Mapping = new List<List<TileData>>();
     public int GridOffset = 50;
     public int GridSize = 100;
+
+    private Color Softgreen = new Color(0.4f, 0.8f, 0.4f, 1f);
+    private Color Softred = new Color(0.9f, 0.4f, 0.4f, 1f);
    
     private void Start()
     {   
@@ -34,27 +39,49 @@ public class TileGenerator : MonoBehaviour
         Vector3 MousePosition = new Vector3(PosX, PosY, 0);
         bool IsOccupied = Occupied(PosX,PosY);
 
-        if (IsOccupied)
-        {
+        if (WaitingForPlacement)
+        {   
             GhostTile.SetActive(false);
-        }
-        else
-        {
-            GhostTile.SetActive(true);
-            GhostTile.transform.position = MousePosition;
-        }
 
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                if(IsPendingAt(PosX,PosY))
+                {
+                    Rotate();
+                }
+            }
+
+            if (Mouse.current.rightButton.wasPressedThisFrame)
+            {
+                ConfirmPlacement();
+            }
+
+        } 
+        else 
+        {
+            if (IsOccupied)
+            {
+                GhostTile.SetActive(false);
+            }
+            else
+            {
+                GhostTile.SetActive(true);
+                GhostTile.transform.position = MousePosition;
+            }
+        
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            if(IsOccupied)
+            if (IsOccupied)
             {
-                print("hey...I know you cant be that stupid....BUT IS ORCCUPIED");
                 ChechForRotation(MousePosition);
                 return;
             }
-            GenerateRandomTile(PosX,PosY);
+        
+            GenerateRandomTile(PosX, PosY);
         }
+
         UpdateGhostCycle();
+        }
     }
     
     public void MakeTheMap()
@@ -116,6 +143,120 @@ public class TileGenerator : MonoBehaviour
         
         return TileData.Core.Unknown;
     }
+
+    public bool HasDoorOnSide(TileData Tile, int Side, int Rotation)
+    {   
+        int OriginalRotation = (Side - Rotation + 4) % 4;
+
+        switch (OriginalRotation)
+        {
+            case 0: return Tile.NDoor;
+            case 1: return Tile.EDoor;
+            case 2: return Tile.SDoor;
+            case 3: return Tile.WDoor;
+        }
+        
+        return false;
+    }
+    public bool HasNeighborDoor(int x, int y)
+    {
+        TileData North = GetTileAt(x, y + 1);
+        TileData East = GetTileAt(x + 1, y);
+        TileData South = GetTileAt(x, y - 1);
+        TileData West = GetTileAt(x - 1, y);
+
+        if (North != null &&
+        HasDoorOnSide(North, 2, North.Rotation))
+        {
+            return true;
+        }
+        if (East != null &&
+        HasDoorOnSide(East, 3, East.Rotation))
+        {
+            return true;
+        }
+        if (South != null &&
+        HasDoorOnSide(South, 0, South.Rotation))
+        {
+            return true;
+        }
+        if (West != null &&
+        HasDoorOnSide(West, 1, West.Rotation))
+        {
+            return true;
+        }
+
+        return false;
+    }
+    public bool DoorConnection(TileData Tile, int x, int y, int Rotation)
+    {
+        TileData North = GetTileAt(x, y + 1);
+        TileData East = GetTileAt(x + 1, y);
+        TileData South = GetTileAt(x, y - 1);
+        TileData West = GetTileAt(x - 1, y);
+
+        if (North != null &&
+        HasDoorOnSide(North, 2, North.Rotation) &&
+        HasDoorOnSide(Tile, 0, Rotation))
+        {
+            return true;
+        }
+        if (East != null &&
+        HasDoorOnSide(East, 3, East.Rotation) &&
+        HasDoorOnSide(Tile, 1, Rotation))
+        {
+            return true;
+        }
+        if (South != null &&
+        HasDoorOnSide(South, 0, South.Rotation) &&
+        HasDoorOnSide(Tile, 2, Rotation))
+        {
+            return true;
+        }
+        if (West != null &&
+        HasDoorOnSide(West, 1, West.Rotation) &&
+        HasDoorOnSide(Tile, 3, Rotation))
+        {
+            return true;
+        }
+
+        return false;
+    }
+    public void ConfirmPlacement()
+    {
+        if(WaitingForPlacement == false)
+        {
+            return;
+        }
+
+        int x = Mathf.RoundToInt(LastPlaced.transform.position.x);
+        int y = Mathf.RoundToInt(LastPlaced.transform.position.y);
+
+        if(DoorConnection(LastPlacedData, x, y, LastPlacedData.Rotation) == false)
+        {
+            print("That door is going nowhere...just like your future");
+            return;     
+        }
+
+        Tiles.Remove(LastPlacedData);
+        SetTileAt(x,y, LastPlacedData);
+
+        LastPlaced.GetComponent<SpriteRenderer>().color = Color.white;
+        print("Generated Tile:" + LastPlacedData.Id + " At position: (" + x + ", " + y + ")");
+
+        WaitingForPlacement = false;
+        LastPlaced = null;
+        LastPlacedData = null;
+            
+    }
+    public bool ValidRotation(int x, int y, TileData Tile)
+    {
+        if(!DoorConnection(Tile, x, y, Tile.Rotation))
+        {
+            return false;
+        }
+        return true;
+    }
     
     public void GenerateStartingTiles()
     {
@@ -165,6 +306,12 @@ public class TileGenerator : MonoBehaviour
     }
     public void GenerateRandomTile(int x, int y)
     {
+        if(WaitingForPlacement)
+        {
+            print("You dont have the braincells for multitasking....Finish your other task first");
+            return;
+        }
+
         if(Tiles.Count <= 0)
         {
             print("All tiles have been placed inside the house.... or there was no to begin with");
@@ -176,6 +323,12 @@ public class TileGenerator : MonoBehaviour
         if(Floor == TileData.Core.Unknown)
         {
             print("You little shit.. trying to place me outside a floor");
+            return;
+        }
+
+        if(HasNeighborDoor(x,y) == false)
+        {
+            print("THERE IS NO DOORWAY");
             return;
         }
 
@@ -199,8 +352,6 @@ public class TileGenerator : MonoBehaviour
         int RandomIndex = Random.Range(0, ValidTiles.Count);
         TileData SelectedTile = ValidTiles[RandomIndex];
 
-        SelectedTile.FloorPosition = CalculateFloor(x,y);
-
         GameObject NewTile = Instantiate(TilePrefap);
         SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
         Renderer.sprite = SelectedTile.Sprite;
@@ -208,15 +359,15 @@ public class TileGenerator : MonoBehaviour
         Vector3 WorldPos = new Vector3(x,y,0);
         NewTile.transform.position = WorldPos;
 
+        SelectedTile.FloorPosition = Floor;
+        SelectedTile.Rotation = 0;
         SelectedTile.pos = WorldPos;
+
         LastPlaced = NewTile;
-        Tiles.Remove(SelectedTile);
+        LastPlacedData = SelectedTile;
+        WaitingForPlacement = true;
 
-        SetTileAt(x,y, SelectedTile);
-
-
-        print("Generated Tile:" + SelectedTile.Id + " At position: (" + x + ", " + y + ")");
-
+        UpdatePlacementColor(x,y);
     }
     
     public void GenerateGhostTile()
@@ -247,6 +398,17 @@ public class TileGenerator : MonoBehaviour
         
     }
 
+    public bool IsPendingAt(int x, int y)
+    {
+        if(WaitingForPlacement == false)
+        {
+            return false;
+        }
+
+        return Mathf.RoundToInt(LastPlaced.transform.position.x) == x &&
+               Mathf.RoundToInt(LastPlaced.transform.position.y) == y;
+
+    }
     public bool Occupied(int x, int y)
     {
         if(GetTileAt(x,y) != null)
@@ -268,8 +430,29 @@ public class TileGenerator : MonoBehaviour
     }
     public void Rotate()
     {
-        print("Tile is rotating to ccorrect oriantation");
         LastPlaced.transform.Rotate(0,0,-90,Space.Self);
+        LastPlacedData.Rotation = (LastPlacedData.Rotation + 1) % 4;
+
+        int x = Mathf.RoundToInt(LastPlaced.transform.position.x);
+        int y = Mathf.RoundToInt(LastPlaced.transform.position.y);
+
+        UpdatePlacementColor(x,y);
+
+        print("Tile is rotating to ccorrect oriantation");
+    }
+    public void UpdatePlacementColor(int x, int y)
+    {
+        SpriteRenderer Renderer = LastPlaced.GetComponent<SpriteRenderer>();
+
+        bool Valid = ValidRotation(x,y,LastPlacedData);
+
+        if(Valid == true)
+        {
+            Renderer.color = Softgreen;
+        } else {
+            Renderer.color = Softred;
+        }
+
     }
     public bool CanPlaceHere(TileData Tile, TileData.Core Floor)
     {
