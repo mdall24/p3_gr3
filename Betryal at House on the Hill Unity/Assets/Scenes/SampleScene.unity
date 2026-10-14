@@ -119,6 +119,52 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &454856148
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 454856150}
+  - component: {fileID: 454856149}
+  m_Layer: 0
+  m_Name: TileSystemGhost
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &454856149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454856148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dd89bc6c0a8704468dacbe20631be9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GhostTileGeneration
+  GhostPrefap: {fileID: 1842535202354377475, guid: f6e6f3ef83589b244a42e56cb4e3d6f7, type: 3}
+  TileGenerator: {fileID: 0}
+--- !u!4 &454856150
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454856148}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.1105, y: -0.00951, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -225,7 +271,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 6
+  orthographic size: 6.5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -433,7 +479,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 874410e299fd7244ca222773831dbb74, type: 2}
   - {fileID: 11400000, guid: 74a807880f8c24344a7d134938903742, type: 2}
   - {fileID: 11400000, guid: a93eee1d36b41784d9a9c3eb5b0b1c7a, type: 2}
-  PlacedTiles: []
   StartingTiles:
   - {fileID: 11400000, guid: c5ebf769b4776644c97849c67b87ada4, type: 2}
   - {fileID: 11400000, guid: 044bf9c1db020174c939a9d83086bc16, type: 2}
@@ -443,10 +488,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ef468348036b2ea408f6d06b7640625f, type: 2}
   TilePrefap: {fileID: 1842535202354377475, guid: 7dd53c06e8cdba24b84ef31c2524fa12, type: 3}
   LastPlaced: {fileID: 0}
-  GhostPrefap: {fileID: 1842535202354377475, guid: f6e6f3ef83589b244a42e56cb4e3d6f7, type: 3}
+  LastPlacedData: {fileID: 0}
+  WaitingForPlacement: 0
+  GhostTile: {fileID: 454856149}
   GridOffset: 10
   GridSize: 20
-  test: {fileID: 0}
 --- !u!4 &1151455402
 Transform:
   m_ObjectHideFlags: 0
@@ -462,51 +508,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2033114651
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2033114653}
-  - component: {fileID: 2033114652}
-  m_Layer: 0
-  m_Name: TileLayout
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2033114652
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2033114651}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 887ced9c7634cef4fb4143617108de3f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TileLayout
-  test: {fileID: 11400000, guid: 64a4c6366b22df04692d93758bce3608, type: 2}
---- !u!4 &2033114653
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2033114651}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.13709, y: -0.0487, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -514,4 +515,4 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 1151455402}
-  - {fileID: 2033114653}
+  - {fileID: 454856150}

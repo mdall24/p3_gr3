@@ -17,11 +17,11 @@ MonoBehaviour:
   GroundFloor: 0
   UpperFloor: 0
   Basement: 1
-  DoorCount: 2
+  DoorCount: 1
   NDoor: 0
   EDoor: 0
   SDoor: 1
   WDoor: 0
   FloorPosition: 1
-  pos: {x: 5, y: 3, z: 0}
-  Rotation: 0
+  pos: {x: 4, y: 2, z: 0}
+  Rotation: 3
