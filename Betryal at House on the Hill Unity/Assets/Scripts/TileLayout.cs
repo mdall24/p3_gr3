@@ -10,13 +10,14 @@ public class TileLayout : MonoBehaviour
     }
 
     public List<TileColumn> Mapping = new List<TileColumn>();
-    public List<TileData> BlueprintTiles;
+    public TileData[] BlueprintTiles;
     public List<TileData> Tiles;
     public TileData[] BlueprintsStartingTiles;
-    public TileData[] StartingTiles;
+    public List<TileData> StartingTiles;
     public UITilesCount UITiles;
-    public int GridOffset = 50;
-    public int GridSize = 100;
+    public TileData[] ErrorTiles;
+    public int GridOffset;
+    public int GridSize;
 
     void Start()
     {
@@ -24,12 +25,15 @@ public class TileLayout : MonoBehaviour
         DublicateData();
         GernerateInterfaceData();
     }
-
     void DublicateData()
     {
-        for (int x = 0; x < BlueprintTiles.Count; x++)
+        for (int x = 0; x < BlueprintTiles.Length; x++)
         {
             Tiles.Add(Instantiate(BlueprintTiles[x]));
+        }
+        for (int x = 0; x < BlueprintsStartingTiles.Length; x++)
+        {
+            StartingTiles.Add(Instantiate(BlueprintsStartingTiles[x]));
         }
     }
     public void MakeTheMap()

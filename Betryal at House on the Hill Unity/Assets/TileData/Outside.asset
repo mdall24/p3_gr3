@@ -24,4 +24,4 @@ MonoBehaviour:
   WDoor: 1
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
-  Rotation: 0
+  Rotation: 1

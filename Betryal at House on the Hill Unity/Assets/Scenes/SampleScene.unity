@@ -271,7 +271,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 6.5
+  orthographic size: 6.55
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -843,8 +843,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ef468348036b2ea408f6d06b7640625f, type: 2}
   StartingTiles: []
   UITiles: {fileID: 1925525547}
-  GridOffset: 50
-  GridSize: 100
+  ErrorTiles:
+  - {fileID: 11400000, guid: 8feed83ec56c1284cb1a8519f47f26ec, type: 2}
+  GridOffset: 12
+  GridSize: 25
 --- !u!4 &1042683796
 Transform:
   m_ObjectHideFlags: 0

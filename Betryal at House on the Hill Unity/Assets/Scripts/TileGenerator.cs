@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,10 +18,12 @@ public class TileGenerator : MonoBehaviour
 
     private Color Softgreen = new Color(0.4f, 0.8f, 0.4f, 1f);
     private Color Softred = new Color(0.9f, 0.4f, 0.4f, 1f);
+    private Color HardWhite = new Color(1f, 1f, 1f, 1f);
    
     private void Start()
     {   
         GenerateStartingTiles();   
+        GenerateBorder();
     }
     public void Update()
     {
@@ -244,7 +247,7 @@ public class TileGenerator : MonoBehaviour
     }
     public void GenerateStartingTiles()
     {
-        for (int i = 0; i < Map.StartingTiles.Length; i++){
+        for (int i = 0; i < Map.StartingTiles.Count; i++){
             TileData StartTile = Map.StartingTiles[i];
             GameObject NewTile = Instantiate(TilePrefap);
 
@@ -257,19 +260,23 @@ public class TileGenerator : MonoBehaviour
                     break;
 
                 case "Tile_019a":
-                    NewTile.transform.position = new Vector3(1,-2,0);
+                    NewTile.transform.position = new Vector3(0,-3,0);
+                    NewTile.transform.Rotate(0,0,-90,Space.Self);   
                     break;
 
                 case "Tile_019b":
                     NewTile.transform.position = new Vector3(0,-2,0);
+                    NewTile.transform.Rotate(0,0,-90,Space.Self);
                     break;
                 
                 case "Tile_019c":
-                    NewTile.transform.position = new Vector3(-1,-2,0);
+                    NewTile.transform.position = new Vector3(0,-1,0);
+                    NewTile.transform.Rotate(0,0,-90,Space.Self);
                     break;
 
                 case "Tile_019d":
-                    NewTile.transform.position = new Vector3(2,-2,0);
+                    NewTile.transform.position = new Vector3(0,-4,0);
+                    NewTile.transform.Rotate(0,0,-90,Space.Self);
                     break;
 
                 case "Tile_043":
@@ -282,7 +289,8 @@ public class TileGenerator : MonoBehaviour
                     break;
             } 
             StartTile.pos = NewTile.transform.position;
-
+            
+           
             int PosX = Mathf.RoundToInt(NewTile.transform.position.x);
             int PosY = Mathf.RoundToInt(NewTile.transform.position.y);
             Map.SetTileAt(PosX, PosY, StartTile);
@@ -316,7 +324,31 @@ public class TileGenerator : MonoBehaviour
 
         UpdatePlacementColor(x,y);
     }
-    
+    public void GenerateBorder()
+    {
+        for (int x = 0; x < Map.Mapping.Count; x++)
+        {
+            for(int y = 0; y < Map.Mapping[x].Colomn.Count; y++)
+            {
+                if(x == 0 || x == 24 || y == 5 || y == 19)
+                {
+                    print(Map.Mapping[x].Colomn.Count);
+                    TileData BorderTile = Map.ErrorTiles[0];
+                    GameObject NewTile = Instantiate(TilePrefap);
+                    SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
+                    Renderer.sprite = BorderTile.Sprite;
+                    Renderer.color = HardWhite;
+
+                    NewTile.transform.position = new Vector3(x-12,y-12,0);
+                    int PosX = Mathf.RoundToInt(NewTile.transform.position.x);
+                    int PosY = Mathf.RoundToInt(NewTile.transform.position.y);
+                    Map.SetTileAt(PosX, PosY, BorderTile);
+
+                }
+            }
+        }
+    }
+
     public bool IsPendingAt(int x, int y)
     {
         if(WaitingForPlacement == false)
