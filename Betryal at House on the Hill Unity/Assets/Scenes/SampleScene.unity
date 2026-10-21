@@ -790,8 +790,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TileLayout
   Mapping: []
-  BlueprintTiles: []
-  Tiles:
+  BlueprintTiles:
   - {fileID: 11400000, guid: 388aeaef4ab101e44bb538fa2a90cdf9, type: 2}
   - {fileID: 11400000, guid: 64a4c6366b22df04692d93758bce3608, type: 2}
   - {fileID: 11400000, guid: 17b7c8bb8deb07641abcab0d1ad15f81, type: 2}
@@ -834,13 +833,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 874410e299fd7244ca222773831dbb74, type: 2}
   - {fileID: 11400000, guid: 74a807880f8c24344a7d134938903742, type: 2}
   - {fileID: 11400000, guid: a93eee1d36b41784d9a9c3eb5b0b1c7a, type: 2}
-  StartingTiles:
+  Tiles: []
+  BlueprintsStartingTiles:
   - {fileID: 11400000, guid: c5ebf769b4776644c97849c67b87ada4, type: 2}
   - {fileID: 11400000, guid: 044bf9c1db020174c939a9d83086bc16, type: 2}
   - {fileID: 11400000, guid: 5383d497e735bd247a8b33059bb18e17, type: 2}
   - {fileID: 11400000, guid: 8fbba267e646ba447a818c59dd891216, type: 2}
   - {fileID: 11400000, guid: bc6ce2414b6b34a44ac294d1a8f7a7b2, type: 2}
   - {fileID: 11400000, guid: ef468348036b2ea408f6d06b7640625f, type: 2}
+  StartingTiles: []
   UITiles: {fileID: 1925525547}
   GridOffset: 50
   GridSize: 100
@@ -1315,9 +1316,9 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 519420032}
+  - {fileID: 1042683796}
   - {fileID: 619394802}
   - {fileID: 1151455402}
   - {fileID: 454856150}
-  - {fileID: 1042683796}
   - {fileID: 1925525551}
   - {fileID: 568924925}

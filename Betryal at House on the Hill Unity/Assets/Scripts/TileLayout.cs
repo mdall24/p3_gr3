@@ -1,7 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEngine.Tilemaps;
 
 public class TileLayout : MonoBehaviour
 {
@@ -14,6 +12,7 @@ public class TileLayout : MonoBehaviour
     public List<TileColumn> Mapping = new List<TileColumn>();
     public List<TileData> BlueprintTiles;
     public List<TileData> Tiles;
+    public TileData[] BlueprintsStartingTiles;
     public TileData[] StartingTiles;
     public UITilesCount UITiles;
     public int GridOffset = 50;
@@ -22,13 +21,16 @@ public class TileLayout : MonoBehaviour
     void Start()
     {
         MakeTheMap();
-        GernerateInterfaceData();
         DublicateData();
+        GernerateInterfaceData();
     }
 
     void DublicateData()
     {
-        BlueprintTiles = Tiles;
+        for (int x = 0; x < BlueprintTiles.Count; x++)
+        {
+            Tiles.Add(Instantiate(BlueprintTiles[x]));
+        }
     }
     public void MakeTheMap()
     {   
