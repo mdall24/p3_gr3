@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class GhostTileGeneration : MonoBehaviour
 {
@@ -9,10 +10,11 @@ public class GhostTileGeneration : MonoBehaviour
     private float GhostCooldown = 0.2f;
 
     [SerializeField]
-    private TileGenerator TileGenerator;
+    private TileLayout Map;
+
     void Start()
     {
-        GenerateGhostTile();
+        GenerateTile();
     }
 
     // Update is called once per frame
@@ -21,7 +23,7 @@ public class GhostTileGeneration : MonoBehaviour
         
     }
 
-    public void GenerateGhostTile()
+    public void GenerateTile()
     {
         if (GhostPrefap == null)
         {
@@ -31,7 +33,7 @@ public class GhostTileGeneration : MonoBehaviour
         GhostTile = Instantiate(GhostPrefap);
     }
 
-    public void UpdateGhostPosition(Vector3 Pos)
+    public void UpdatePosition(Vector3 Pos)
     {
         GhostTile.transform.position = Pos;
     }
@@ -41,22 +43,19 @@ public class GhostTileGeneration : MonoBehaviour
         if(GhostTimer >= GhostCooldown)
         {
             GhostTimer = 0;
-            UpdateGhostSprite();
+            UpdateGhostSprite(Map.RandomFromList());
             return true;
         }
         return false;
     }
 
 
-    public void UpdateGhostSprite()
+    public void UpdateGhostSprite(TileData Tile)
     {
-        int RandomIndex = Random.Range(0, TileGenerator.Tiles.Count);
-        TileData SelectedTile = TileGenerator.Tiles[RandomIndex];
         SpriteRenderer Renderer = GhostTile.GetComponent<SpriteRenderer>();
-        Renderer.sprite = SelectedTile.Sprite;
-        
+        Renderer.sprite = Tile.Sprite;   
     }
-    public void VisibilityGhostTile(bool boolean)
+    public void Visibility(bool boolean)
     {
         GhostTile.SetActive(boolean);
     }

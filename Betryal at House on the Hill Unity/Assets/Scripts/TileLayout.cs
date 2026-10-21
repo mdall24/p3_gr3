@@ -1,42 +1,82 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Unity.VisualScripting;
-using System;
+using UnityEngine.Tilemaps;
 
 public class TileLayout : MonoBehaviour
 {
-    public List<List<TileData>> Mapping = new List<List<TileData>>();
+    [System.Serializable]
+    public class TileColumn
+    {
+        public List<TileData> Colomn = new List<TileData>();
+    }
+
+    public List<TileColumn> Mapping = new List<TileColumn>();
+    public List<TileData> BlueprintTiles;
+    public List<TileData> Tiles;
+    public TileData[] StartingTiles;
+    public UITilesCount UITiles;
     public int GridOffset = 50;
     public int GridSize = 100;
 
     void Start()
     {
         MakeTheMap();
+        GernerateInterfaceData();
+        DublicateData();
     }
 
-    void Update()
+    void DublicateData()
     {
-        
+        BlueprintTiles = Tiles;
     }
     public void MakeTheMap()
     {   
         for (int x = 0; x < GridSize; x++)
         {
-            List<TileData> Column = new List<TileData>();
+            
+            TileColumn Column = new TileColumn();
             for (int y = 0; y < GridSize; y++)
             {
-                Column.Add(null);
+                Column.Colomn.Add(null);
             }
             Mapping.Add(Column);
         }
     } 
     
+    private void GernerateInterfaceData()
+    {
+        int ValidUpper = 0;
+        int ValidGround = 0;
+        int ValidBasement = 0;
+        foreach (TileData Tile in Tiles)
+        {
+            if (Tile.UpperFloor)
+            {
+                ValidUpper++;
+            }
+            if (Tile.GroundFloor)
+            {
+                ValidGround++;
+            }
+            if (Tile.Basement)
+            {
+                ValidBasement++;
+            }
+
+        }
+        print( ValidUpper + " " + ValidGround + " " + ValidBasement);
+        UITiles.GernerateInterface(Tiles.Count, ValidUpper, ValidGround, ValidBasement);
+    }
     public void SetTileAt(int x, int y, TileData Tile)
     {
         int PosX = x + GridOffset;
         int PosY = y + GridOffset;
 
-        Mapping[PosX][PosY] = Tile;
+        Mapping[PosX].Colomn[PosY] = Tile;
+        Tiles.Remove(Tile);
+        UITiles.CalculateInterface(Tile.UpperFloor, Tile.GroundFloor, Tile.Basement);
+
     }
 
     public TileData GetTileAt(int x, int y)
@@ -50,7 +90,7 @@ public class TileLayout : MonoBehaviour
             return null;
         }
 
-        return Mapping[PosX][PosY];
+        return Mapping[PosX].Colomn[PosY];
 
     }
 
@@ -58,12 +98,14 @@ public class TileLayout : MonoBehaviour
     {
         int PosX = x + GridOffset;
         int PosY = y + GridOffset;
-        Mapping[PosX][PosY] = null;
+        TileData temp = Mapping[PosX].Colomn[PosY];
+        Mapping[PosX].Colomn[PosY] = null;
+        Tiles.Add(temp);
     }
 
-    public void RemoveTile(String Id)
+    public void RemoveTile(string Id)
     {
-        
+        return;
     }
 
     public bool Occupied(int x, int y)
@@ -73,5 +115,53 @@ public class TileLayout : MonoBehaviour
             return true;
         }
         return false;
+    }
+    
+    public TileData RandomFromList()
+    {
+
+        int RandomIndex = Random.Range(0, Tiles.Count);
+        return Tiles[RandomIndex];
+    }
+    
+
+    public TileData RandomFromList(TileData.Core Floor)
+    {
+        List<TileData> ValidTiles = new List<TileData>();
+        foreach (TileData Tile in Tiles)
+        {
+            if(CheckFloorPositioning(Tile, Floor))
+            {   
+                ValidTiles.Add(Tile);
+            }   
+        }
+        
+        if (ValidTiles.Count == 0)
+        {
+            print("This floor is so fat that i ran out of possible tiles to generate here");
+            return null;
+        }
+        int RandomIndex = Random.Range(0, ValidTiles.Count);
+        return ValidTiles[RandomIndex];
+    }
+
+    public bool CheckFloorPositioning(TileData Tile, TileData.Core Floor)
+    {
+        switch (Floor)
+        {
+            case TileData.Core.Unknown:
+                return false;
+
+            case TileData.Core.BasementCore:
+                return Tile.Basement;
+
+            case TileData.Core.GroundFloorCore:
+                return Tile.GroundFloor;
+
+            case TileData.Core.UpperFloorCore:
+                return Tile.UpperFloor;
+        }
+
+    return false;
     }
 }

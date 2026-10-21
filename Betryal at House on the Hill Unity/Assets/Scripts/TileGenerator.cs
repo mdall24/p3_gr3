@@ -4,8 +4,6 @@ using UnityEngine.InputSystem;
 
 public class TileGenerator : MonoBehaviour
 {
-    public List<TileData> Tiles;
-    public TileData[] StartingTiles;
     public GameObject TilePrefap;
     public GameObject LastPlaced;
     public TileData LastPlacedData;
@@ -33,11 +31,11 @@ public class TileGenerator : MonoBehaviour
 
         Vector3 MousePosition = new Vector3(PosX, PosY, 0);
         bool IsOccupied = Map.Occupied(PosX,PosY);
-        GhostTile.UpdateGhostPosition(MousePosition);
+        GhostTile.UpdatePosition(MousePosition);
 
         if (WaitingForPlacement)
         {   
-            GhostTile.VisibilityGhostTile(false);
+            GhostTile.Visibility(false);
 
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
@@ -57,11 +55,11 @@ public class TileGenerator : MonoBehaviour
         {
             if (IsOccupied)
             {
-                GhostTile.VisibilityGhostTile(false);
+                GhostTile.Visibility(false);
             }
             else
             {
-                GhostTile.VisibilityGhostTile(true);
+                GhostTile.Visibility(true);
                 GhostTile.UpdateGhostCycle();
             }
         
@@ -104,7 +102,6 @@ public class TileGenerator : MonoBehaviour
         
         return TileData.Core.Unknown;
     }
-
     public bool HasDoorOnSide(TileData Tile, int Side)
     {   
         int OriginalRotation = (Side - Tile.Rotation + 4) % 4;
@@ -198,8 +195,6 @@ public class TileGenerator : MonoBehaviour
             print("That door is going nowhere...just like your future");
             return;     
         }
-
-        Tiles.Remove(LastPlacedData);
         Map.SetTileAt(x,y, LastPlacedData);
 
         LastPlaced.GetComponent<SpriteRenderer>().color = Color.white;
@@ -227,7 +222,7 @@ public class TileGenerator : MonoBehaviour
             return false;
         }
 
-        if(Tiles.Count <= 0)
+        if(Map.Tiles.Count <= 0)
         {
             print("All tiles have been placed inside the house.... or there was no to begin with");
             return false;
@@ -249,8 +244,8 @@ public class TileGenerator : MonoBehaviour
     }
     public void GenerateStartingTiles()
     {
-        for (int i = 0; i < StartingTiles.Length; i++){
-            TileData StartTile = StartingTiles[i];
+        for (int i = 0; i < Map.StartingTiles.Length; i++){
+            TileData StartTile = Map.StartingTiles[i];
             GameObject NewTile = Instantiate(TilePrefap);
 
             SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
@@ -302,25 +297,7 @@ public class TileGenerator : MonoBehaviour
             return;
         }
 
-        List<TileData> ValidTiles = new List<TileData>();
-
-        foreach (TileData Tile in Tiles)
-        {
-            if (CanPlaceHere(Tile, Floor))
-            {
-                ValidTiles.Add(Tile);
-
-            }   
-        }
-
-        if (ValidTiles.Count == 0)
-        {
-            print("This floor is so fat that i ran out of possible tiles to generate here");
-            return;
-        }
-
-        int RandomIndex = Random.Range(0, ValidTiles.Count);
-        TileData SelectedTile = ValidTiles[RandomIndex];
+        TileData SelectedTile = Map.RandomFromList(Floor);
 
         GameObject NewTile = Instantiate(TilePrefap);
         SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
@@ -388,25 +365,4 @@ public class TileGenerator : MonoBehaviour
         }
 
     }
-    public bool CanPlaceHere(TileData Tile, TileData.Core Floor)
-    {
-        switch (Floor)
-        {
-            case TileData.Core.Unknown:
-                return false;
-
-            case TileData.Core.BasementCore:
-                return Tile.Basement;
-
-            case TileData.Core.GroundFloorCore:
-                return Tile.GroundFloor;
-
-            case TileData.Core.UpperFloorCore:
-                return Tile.UpperFloor;
-        }
-
-    return false;
-    }
-
-
 }

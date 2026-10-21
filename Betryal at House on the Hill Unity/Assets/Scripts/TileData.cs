@@ -25,5 +25,4 @@ public class TileData : ScriptableObject
     public Core FloorPosition; 
     public Vector3 pos;
     public int Rotation;
-    
 }

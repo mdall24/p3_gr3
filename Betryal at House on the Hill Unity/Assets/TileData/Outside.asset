@@ -22,5 +22,6 @@ MonoBehaviour:
   EDoor: 0
   SDoor: 1
   WDoor: 1
+  FloorPosition: 2
   pos: {x: 2, y: -2, z: 0}
-  Core: 0
+  Rotation: 0
