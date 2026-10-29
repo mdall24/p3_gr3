@@ -845,6 +845,7 @@ MonoBehaviour:
   UITiles: {fileID: 1925525547}
   ErrorTiles:
   - {fileID: 11400000, guid: 8feed83ec56c1284cb1a8519f47f26ec, type: 2}
+  - {fileID: 11400000, guid: 95c50e531d9a36549a1ee7d72a52bcc4, type: 2}
   GridOffset: 12
   GridSize: 25
 --- !u!4 &1042683796

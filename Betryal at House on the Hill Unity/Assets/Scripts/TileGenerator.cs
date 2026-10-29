@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using Unity.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -18,7 +19,6 @@ public class TileGenerator : MonoBehaviour
 
     private Color Softgreen = new Color(0.4f, 0.8f, 0.4f, 1f);
     private Color Softred = new Color(0.9f, 0.4f, 0.4f, 1f);
-    private Color HardWhite = new Color(1f, 1f, 1f, 1f);
    
     private void Start()
     {   
@@ -74,7 +74,7 @@ public class TileGenerator : MonoBehaviour
                     return;
                 }
             
-                GenerateRandomTile(PosX, PosY);
+                GenerateTile(PosX, PosY);
             }
         }
     }
@@ -201,7 +201,7 @@ public class TileGenerator : MonoBehaviour
         Map.SetTileAt(x,y, LastPlacedData);
 
         LastPlaced.GetComponent<SpriteRenderer>().color = Color.white;
-        print("Generated Tile:" + LastPlacedData.Id + " At position: (" + x + ", " + y + ")");
+        print("Generated Tile:" + LastPlacedData.Id + " At position: (" + (x+Map.GridOffset) + ", " + (y+Map.GridOffset) + ")");
 
         WaitingForPlacement = false;
         LastPlaced = null;
@@ -296,7 +296,7 @@ public class TileGenerator : MonoBehaviour
             Map.SetTileAt(PosX, PosY, StartTile);
         }
     }
-    public void GenerateRandomTile(int x, int y)
+    public void GenerateTile(int x, int y)
     {
         TileData.Core Floor = CalculateFloor(x,y);
 
@@ -305,7 +305,23 @@ public class TileGenerator : MonoBehaviour
             return;
         }
 
-        TileData SelectedTile = Map.RandomFromList(Floor);
+        TileData SelectedTile = null;
+        if(x == 1-Map.GridOffset || x == 23-Map.GridOffset || y == 6-Map.GridOffset || y == 18-Map.GridOffset)
+        {
+            print("Near The Border Detected");
+            SelectedTile = Map.RandomNearBorder(Floor);
+        }
+        else
+        {
+        SelectedTile = Map.RandomFromList(Floor);
+        }
+
+        if(SelectedTile == null)
+        {
+            return;
+        }
+
+
 
         GameObject NewTile = Instantiate(TilePrefap);
         SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
@@ -337,8 +353,7 @@ public class TileGenerator : MonoBehaviour
                     GameObject NewTile = Instantiate(TilePrefap);
                     SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
                     Renderer.sprite = BorderTile.Sprite;
-                    Renderer.color = HardWhite;
-
+                    Renderer.color = Color.white;
                     NewTile.transform.position = new Vector3(x-12,y-12,0);
                     int PosX = Mathf.RoundToInt(NewTile.transform.position.x);
                     int PosY = Mathf.RoundToInt(NewTile.transform.position.y);

@@ -151,6 +151,28 @@ public class TileLayout : MonoBehaviour
         return ValidTiles[RandomIndex];
     }
 
+    public TileData RandomNearBorder(TileData.Core Floor)
+    {
+        List<TileData> ValidTiles = new List<TileData>();
+        foreach (TileData Tile in Tiles)
+        {
+            if(CheckFloorPositioning(Tile, Floor))
+            {   
+                if (CheckManyDoors(Tile)){
+                    ValidTiles.Add(Tile); 
+                }
+            }   
+        }
+        
+        if (ValidTiles.Count == 0)
+        {
+            ValidTiles.Add(ErrorTiles[1]);
+        }
+        
+        int RandomIndex = Random.Range(0, ValidTiles.Count);
+        return ValidTiles[RandomIndex];
+    }
+
     public bool CheckFloorPositioning(TileData Tile, TileData.Core Floor)
     {
         switch (Floor)
@@ -169,5 +191,22 @@ public class TileLayout : MonoBehaviour
         }
 
     return false;
+    }
+
+    public bool CheckManyDoors(TileData Tile)
+    {
+        if (Tile.DoorCount == 2)
+        {
+            if (Tile.NDoor && Tile.SDoor)
+            {
+                return false;
+            }
+
+            if (Tile.EDoor && Tile.WDoor)
+            {
+                return false;
+            }
+        }
+        return true;
     }
 }
