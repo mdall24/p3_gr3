@@ -1,0 +1,152 @@
+using System;
+using System.Collections.Concurrent;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Threading;
+using UnityEngine;
+using UnityEngine.Events;
+using System.Collections.Generic;
+
+
+public class GestureReceiver : MonoBehaviour
+{
+    [Header("Tracked objects")]
+    [SerializeField] GameObject objectPrefab;   // needs a SpriteRenderer
+    [SerializeField] Camera cam;                // leave empty to use Camera.main
+    [SerializeField] float smoothing = 20f;     // higher = snappier
+    [SerializeField] float zDepth = 10f;        // distance in front of the camera
+
+    readonly Dictionary<int, GameObject> spawned = new();
+    readonly Dictionary<int, Vector3> targets = new();
+    readonly Dictionary<int, Rigidbody2D> bodies = new();
+    [SerializeField] int port = 5066;
+
+    // Hook these up in the Inspector, or subscribe from other scripts
+    public UnityEvent<string> onGesture;   // passes gesture name
+
+    UdpClient client;
+    Thread thread;
+    volatile bool running;
+    readonly ConcurrentQueue<string> queue = new ConcurrentQueue<string>();
+
+    void Start()
+    {
+        Application.runInBackground = true;
+        client = new UdpClient(port);
+        running = true;
+        thread = new Thread(Loop) { IsBackground = true };
+        thread.Start();
+    }
+
+    void Loop()
+    {
+        var remote = new IPEndPoint(IPAddress.Any, 0);
+        while (running)
+        {
+            try { queue.Enqueue(Encoding.UTF8.GetString(client.Receive(ref remote))); }
+            catch (SocketException) { }
+            catch (ObjectDisposedException) { }
+        }
+    }
+
+    void Update()
+    {
+    while (queue.TryDequeue(out var json))
+    {
+        json = json.Trim();
+        if (string.IsNullOrEmpty(json) || json[0] != '{')
+        {
+            Debug.LogWarning($"Ignoring non-JSON packet: \"{json}\"");
+            continue;
+        }
+
+        try
+        {
+            if (json.Contains("\"objects\""))
+            {
+                HandleObjects(JsonUtility.FromJson<ObjectsMsg>(json));
+            }
+        else
+            {
+                var msg = JsonUtility.FromJson<GestureMsg>(json);
+                Debug.Log($"{msg.hand}: {msg.gesture}");
+                HandleGesture(msg);
+            }
+        }
+        catch (ArgumentException e)
+            {
+                Debug.LogWarning($"Bad JSON \"{json}\": {e.Message}");
+            }
+        }
+    }
+
+    void HandleObjects(ObjectsMsg msg)
+{
+    if (cam == null) cam = Camera.main;
+    var seen = new HashSet<int>();
+
+    foreach (var o in msg.objects)
+    {
+        seen.Add(o.id);
+        Vector3 world = cam.ViewportToWorldPoint(new Vector3(o.x, o.y, zDepth));
+        world.z = 0f;   // keep on the 2D plane
+
+        if (!spawned.TryGetValue(o.id, out var go))
+        {
+            go = Instantiate(objectPrefab, world, Quaternion.identity);
+            bodies[o.id] = go.GetComponent<Rigidbody2D>();
+            go.name = $"{o.color}_{o.id}";
+            if (go.TryGetComponent<SpriteRenderer>(out var sr))
+            sr.color = ColorFor(o.color);
+            spawned[o.id] = go;
+        }
+        targets[o.id] = world;
+
+    }
+
+    // Remove objects the camera no longer sees
+    var gone = new List<int>();
+    foreach (var id in spawned.Keys) if (!seen.Contains(id)) gone.Add(id);
+    foreach (var id in gone) { Destroy(spawned[id]); spawned.Remove(id); targets.Remove(id); bodies.Remove(id);}
+    }
+
+Color ColorFor(string name) => name switch
+    {
+        "red"    => Color.red,
+        "green"  => Color.green,
+        "blue"   => Color.blue,
+        "orange" => new Color(1f, 0.5f, 0f),
+        "pink"   => new Color(1f, 0.4f, 0.7f),
+        _        => Color.white
+    };
+
+void FixedUpdate()
+{
+    foreach (var kv in bodies)
+    {
+        var rb = kv.Value;
+        Vector2 next = Vector2.Lerp(rb.position, targets[kv.Key],
+                                    1f - Mathf.Exp(-smoothing * Time.fixedDeltaTime));
+        rb.MovePosition(next);
+    }
+}
+    void HandleGesture(GestureMsg msg)
+    {
+        switch (msg.gesture)
+        {
+            case "Thumb_Up":    break;
+            case "Open_Palm":   break;
+            case "Closed_Fist": break;
+            case "None":        break;
+        }
+        onGesture?.Invoke(msg.gesture);
+    }
+
+    void OnDestroy()
+    {
+        running = false;
+        client?.Close();
+        thread?.Join(500);
+    }
+}  
