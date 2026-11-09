@@ -126,7 +126,7 @@ void FixedUpdate()
     foreach (var kv in bodies)
     {
         var rb = kv.Value;
-        Vector2 next = Vector2.Lerp(rb.position, targets[kv.Key],
+        Vector3 next = Vector3.Lerp(rb.position, targets[kv.Key],
                                     1f - Mathf.Exp(-smoothing * Time.fixedDeltaTime));
         rb.MovePosition(next);
     }

@@ -4,7 +4,7 @@ import numpy
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 address = ('127.0.0.1', 5066)
 
-cap = cv2.VideoCapture(0)
+cap = cv2.VideoCapture(1)
 
 # Color boundaries in HSV
 lower_red1 = (0, 140, 20)
