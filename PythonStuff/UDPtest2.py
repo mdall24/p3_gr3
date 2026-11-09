@@ -1,10 +1,15 @@
+import os
+os.environ["OPENCV_VIDEOIO_MSMF_ENABLE_HW_TRANSFORMS"] = "0"
 import cv2, json, socket
 import numpy
 
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 address = ('127.0.0.1', 5066)
 
-cap = cv2.VideoCapture(1)
+cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))  # needed for high res at good fps
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 
 # Color boundaries in HSV
 lower_red1 = (0, 140, 20)
@@ -108,7 +113,7 @@ while cap.isOpened():
     combined_mask = masks["purple"]
     cv2.imshow("Smooth Map", contour_canvas)
     cv2.imshow("Masks", combined_mask)
-
+    frame = cv2.flip(frame, 1)
     cv2.imshow("preview", frame)
     if cv2.waitKey(1) & 0xFF == 27:
         break
