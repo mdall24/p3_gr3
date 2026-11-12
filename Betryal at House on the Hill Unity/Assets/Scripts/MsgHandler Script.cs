@@ -19,7 +19,7 @@ public class MessageReceiver : MonoBehaviour
 
     readonly Dictionary<int, GameObject> spawned = new();
     readonly Dictionary<int, Vector3> targets = new();
-    readonly Dictionary<int, Rigidbody2D> bodies = new();
+    public readonly Dictionary<int, Rigidbody2D> bodies = new();
     [SerializeField] int port = 5066;
 
     UdpClient client;

@@ -404,6 +404,7 @@ GameObject:
   m_Component:
   - component: {fileID: 563330349}
   - component: {fileID: 563330348}
+  - component: {fileID: 563330350}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -428,9 +429,6 @@ MonoBehaviour:
   smoothing: 50
   zDepth: -1
   port: 5066
-  onGesture:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!4 &563330349
 Transform:
   m_ObjectHideFlags: 0
@@ -446,6 +444,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &563330350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563330347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 905b782573889ec46985c2f48e7e8ce1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  PlayerDetection: {fileID: 563330348}
+  TileGeneration: {fileID: 1151455401}
 --- !u!1 &568924922
 GameObject:
   m_ObjectHideFlags: 0
@@ -1042,6 +1054,8 @@ MonoBehaviour:
   WaitingForPlacement: 0
   GhostTile: {fileID: 454856149}
   Map: {fileID: 1042683795}
+  Delay: 2
+  ResetTimerDelay: 3
 --- !u!4 &1151455402
 Transform:
   m_ObjectHideFlags: 0
