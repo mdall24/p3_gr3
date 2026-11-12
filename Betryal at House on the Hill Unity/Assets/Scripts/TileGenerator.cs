@@ -198,7 +198,7 @@ public class TileGenerator : MonoBehaviour
             print("That door is going nowhere...just like your future");
             return;     
         }
-        Map.SetTileAt(x,y, LastPlacedData);
+        Map.SetTileAt(x,y, LastPlacedData, LastPlaced);
 
         LastPlaced.GetComponent<SpriteRenderer>().color = Color.white;
         print("Generated Tile:" + LastPlacedData.Id + " At position: (" + (x+Map.GridOffset) + ", " + (y+Map.GridOffset) + ")");
@@ -293,7 +293,7 @@ public class TileGenerator : MonoBehaviour
            
             int PosX = Mathf.RoundToInt(NewTile.transform.position.x);
             int PosY = Mathf.RoundToInt(NewTile.transform.position.y);
-            Map.SetTileAt(PosX, PosY, StartTile);
+            Map.SetTileAt(PosX, PosY, StartTile, NewTile);
         }
     }
     public void GenerateTile(int x, int y)
@@ -357,7 +357,7 @@ public class TileGenerator : MonoBehaviour
                     NewTile.transform.position = new Vector3(x-12,y-12,0);
                     int PosX = Mathf.RoundToInt(NewTile.transform.position.x);
                     int PosY = Mathf.RoundToInt(NewTile.transform.position.y);
-                    Map.SetTileAt(PosX, PosY, BorderTile);
+                    Map.SetTileAt(PosX, PosY, BorderTile, NewTile);
 
                 }
             }
