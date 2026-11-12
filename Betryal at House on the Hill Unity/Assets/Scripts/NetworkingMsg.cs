@@ -8,10 +8,3 @@ using System.Collections.Generic;
     public float x, y, w, h;
 }
 [Serializable] public class ObjectsMsg { public ObjMsg[] objects; }
-
-[Serializable]
-public class GestureMsg
-{
-    public string hand;
-    public string gesture;
-}

@@ -10,6 +10,8 @@ cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
 cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))  # needed for high res at good fps
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+cap.set(cv2.CAP_PROP_AUTO_EXPOSURE, 0)
+cap.set(cv2.CAP_PROP_EXPOSURE, -5)
 
 # Color boundaries in HSV
 lower_red1 = (0, 140, 20)
@@ -83,7 +85,8 @@ while cap.isOpened():
     detections = []
     contour_canvas = numpy.zeros_like(frame)
     for name, mask in masks.items():
-        #cleaned = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
+        #cleaned = cv2.morphologyEx(mask, cv2.MORPH_OPEN, (5,5))
+        cleaned = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, (22,22))
         cleaned = mask
         contours, _ = cv2.findContours(cleaned, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         for c in contours:

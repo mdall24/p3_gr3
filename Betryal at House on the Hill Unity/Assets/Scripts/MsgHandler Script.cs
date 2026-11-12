@@ -93,7 +93,6 @@ public class MessageReceiver : MonoBehaviour
             spawned[o.id] = go;
         }
         targets[o.id] = world;
-
     }
 
     // Remove objects the camera no longer sees
