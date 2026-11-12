@@ -9,7 +9,7 @@ using UnityEngine.Events;
 using System.Collections.Generic;
 
 
-public class GestureReceiver : MonoBehaviour
+public class MessageReceiver : MonoBehaviour
 {
     [Header("Tracked objects")]
     [SerializeField] GameObject objectPrefab;   // needs a SpriteRenderer
@@ -21,9 +21,6 @@ public class GestureReceiver : MonoBehaviour
     readonly Dictionary<int, Vector3> targets = new();
     readonly Dictionary<int, Rigidbody2D> bodies = new();
     [SerializeField] int port = 5066;
-
-    // Hook these up in the Inspector, or subscribe from other scripts
-    public UnityEvent<string> onGesture;   // passes gesture name
 
     UdpClient client;
     Thread thread;
@@ -67,12 +64,6 @@ public class GestureReceiver : MonoBehaviour
             {
                 HandleObjects(JsonUtility.FromJson<ObjectsMsg>(json));
             }
-        else
-            {
-                var msg = JsonUtility.FromJson<GestureMsg>(json);
-                Debug.Log($"{msg.hand}: {msg.gesture}");
-                HandleGesture(msg);
-            }
         }
         catch (ArgumentException e)
             {
@@ -90,7 +81,7 @@ public class GestureReceiver : MonoBehaviour
     {
         seen.Add(o.id);
         Vector3 world = cam.ViewportToWorldPoint(new Vector3(o.x, o.y, zDepth));
-        world.z = 0f;   // keep on the 2D plane
+        world.z = -1f;
 
         if (!spawned.TryGetValue(o.id, out var go))
         {
@@ -131,17 +122,6 @@ void FixedUpdate()
         rb.MovePosition(next);
     }
 }
-    void HandleGesture(GestureMsg msg)
-    {
-        switch (msg.gesture)
-        {
-            case "Thumb_Up":    break;
-            case "Open_Palm":   break;
-            case "Closed_Fist": break;
-            case "None":        break;
-        }
-        onGesture?.Invoke(msg.gesture);
-    }
 
     void OnDestroy()
     {
