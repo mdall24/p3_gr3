@@ -92,23 +92,17 @@ public class TileLayout : MonoBehaviour
         int PosY = y + GridOffset;
 
         Mapping[PosX].Colomn[PosY] = Tile;
-
-        if(Visual != null)
-        {
-            VisualMapping[PosX].Objects[PosY] = Visual;
-        }
+        VisualMapping[PosX].Objects[PosY] = Visual;
+        
 
         Tile.pos = new Vector3(x, y, 0);
 
         UpdateVisual(x,y);
 
-        if (Visual != null)
-        {
-            Visual.GetComponent<SpriteRenderer>().color = Color.white;
-        }
-
+        Visual.GetComponent<SpriteRenderer>().color = Color.white;
+       
         Tiles.Remove(Tile);
-        UITiles.CalculateInterface(Tile.UpperFloor, Tile.GroundFloor, Tile.Basement);
+        //UITiles.CalculateInterface(Tile.UpperFloor, Tile.GroundFloor, Tile.Basement);
 
     }
 
@@ -138,13 +132,34 @@ public class TileLayout : MonoBehaviour
         Destroy(visual);
         Mapping[PosX].Colomn[PosY] = null;
         VisualMapping[PosX].Objects[PosY] = null;
-
-        Tiles.Add(Tile);
     }
 
     public void RemoveTile(string Id)
     {
         return;
+    }
+
+    public void MoveTile(int OldX, int OldY, int NewX, int NewY)
+    {
+        TileData Tile = GetTileAt(OldX, OldY);
+
+        if (Tile == null)
+        {
+            print("i dont know if you have some kind of super power, but its pretty hard to move nothing wouldnt you say?");
+        }
+
+        int OldPosX = OldX + GridOffset;
+        int OldPosY = OldY + GridOffset;
+
+        GameObject Visual = VisualMapping[OldPosX].Objects[OldPosY];
+
+        RemoveTile(OldX, OldY);
+        if (Occupied(NewX, NewY))
+        {
+            RemoveTile(NewX,NewY);
+        }
+
+        SetTileAt(NewX, NewY, Tile, Visual);
     }
 
     public void UpdateVisual(int x, int y)
@@ -162,6 +177,27 @@ public class TileLayout : MonoBehaviour
 
         Visual.transform.position = Tile.pos;
         Visual.transform.rotation = Quaternion.Euler(0,0,-90 * Tile.Rotation);
+
+    }
+
+    public void UpdateVisual()
+    {
+        for (int x = 0; x < GridSize; x++)
+        {
+            for (int y = 0; x < GridSize; x++)
+            {
+                if (Mapping[x].Colomn[y] != null)
+                {
+                    int WorldX = x - GridOffset;
+                    int WorldY = y - GridOffset;
+
+                    UpdateVisual(WorldX, WorldY);
+                }
+                
+            }
+
+        }
+
 
     }
 

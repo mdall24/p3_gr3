@@ -76,6 +76,14 @@ public class TileGenerator : MonoBehaviour
             
                 GenerateTile(PosX, PosY);
             }
+
+            if (Mouse.current.rightButton.wasPressedThisFrame)
+            {
+                if (IsOccupied)
+                {
+                    Map.RemoveTile(PosX, PosY);
+                }
+            }
         }
     }
     
