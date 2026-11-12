@@ -200,7 +200,6 @@ public class TileGenerator : MonoBehaviour
         }
         Map.SetTileAt(x,y, LastPlacedData, LastPlaced);
 
-        LastPlaced.GetComponent<SpriteRenderer>().color = Color.white;
         print("Generated Tile:" + LastPlacedData.Id + " At position: (" + (x+Map.GridOffset) + ", " + (y+Map.GridOffset) + ")");
 
         WaitingForPlacement = false;
@@ -353,7 +352,6 @@ public class TileGenerator : MonoBehaviour
                     GameObject NewTile = Instantiate(TilePrefap);
                     SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
                     Renderer.sprite = BorderTile.Sprite;
-                    Renderer.color = Color.white;
                     NewTile.transform.position = new Vector3(x-12,y-12,0);
                     int PosX = Mathf.RoundToInt(NewTile.transform.position.x);
                     int PosY = Mathf.RoundToInt(NewTile.transform.position.y);
