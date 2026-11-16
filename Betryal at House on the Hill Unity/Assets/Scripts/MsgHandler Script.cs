@@ -27,6 +27,9 @@ public class MessageReceiver : MonoBehaviour
     volatile bool running;
     readonly ConcurrentQueue<string> queue = new ConcurrentQueue<string>();
 
+    string lastMode = "";
+    float nextPrint;
+
     void Start()
     {
         Application.runInBackground = true;
@@ -62,7 +65,9 @@ public class MessageReceiver : MonoBehaviour
         {
             if (json.Contains("\"objects\""))
             {
-                HandleObjects(JsonUtility.FromJson<ObjectsMsg>(json));
+                var msg = JsonUtility.FromJson<ObjectsMsg>(json);
+                HandleObjects(msg);
+                HandleMarkers(msg);
             }
         }
         catch (ArgumentException e)
@@ -70,6 +75,34 @@ public class MessageReceiver : MonoBehaviour
                 Debug.LogWarning($"Bad JSON \"{json}\": {e.Message}");
             }
         }
+    }
+
+    void HandleMarkers(ObjectsMsg msg)
+    {
+        float printInterval = 0.2f; // Time between prints
+        var m = msg?.marker;
+            if (m == null || string.IsNullOrEmpty(m.mode)) return;
+
+            // Print mode when it changes
+            if (m.mode != lastMode)
+            {
+                lastMode = m.mode;
+                Debug.Log($"Mode: {m.mode}");
+            }
+
+            // Prints marker angle
+            if (!m.visible || Time.time < nextPrint) return;
+
+            if (m.mode == "play")
+            {
+                Debug.Log($"Play angle: {m.angle:F1}");
+                nextPrint = Time.time + printInterval;
+            }
+            else if (m.mode == "move")
+            {
+                Debug.Log($"Move position: ({m.x:F3}, {m.y:F3})");
+                nextPrint = Time.time + printInterval;
+            }
     }
 
     void HandleObjects(ObjectsMsg msg)

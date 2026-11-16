@@ -7,4 +7,16 @@ using System.Collections.Generic;
     public string color;
     public float x, y, w, h;
 }
-[Serializable] public class ObjectsMsg { public ObjMsg[] objects; }
+[Serializable] public class MarkerMsg
+{
+    public string mode;
+    public bool visible;
+    public int id = -1;
+    public float x, y;
+    public float angle;
+}
+[Serializable] public class ObjectsMsg 
+{ 
+public ObjMsg[] objects;
+public MarkerMsg marker;
+}

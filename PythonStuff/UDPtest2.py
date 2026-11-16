@@ -3,6 +3,8 @@ os.environ["OPENCV_VIDEOIO_MSMF_ENABLE_HW_TRANSFORMS"] = "0"
 import cv2, json, socket
 import numpy
 
+from game_marker import MarkerTracker
+
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 address = ('127.0.0.1', 5066)
 
@@ -28,6 +30,9 @@ purple = ([127, 50, 0], [153, 255, 255])
 MIN_AREA = 300
 MAX_MATCH_DIST = 0.08            # normalized; how far an object may move between frames
 MAX_MISSED = 5                   # frames before a track is dropped
+
+# Game-mode marker (all ArUco logic lives in game_marker.py)
+marker_tracker = MarkerTracker(play_id=0, move_id=1, mirror_x=True)
 
 tracks = {}                      # id -> {"color", "x", "y", "w", "h", "missed"}
 next_id = 0
@@ -64,14 +69,18 @@ def update_tracks(detections):
 
 
 while cap.isOpened():
-    ok, frame = cap.read()
+    ok, raw = cap.read()
     if not ok:
         break
-    frame = cv2.flip(frame, 1)
+
+    # --- Marker / game mode (needs the raw, unmirrored frame) ---
+    mode, marker = marker_tracker.update(raw)
+
+    # --- Colour detection (mirrored frame) ---
+    frame = cv2.flip(raw, 1)
     #frame = cv2.blur(frame, (5, 5))
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
-    # --- Colour masks ---
     masks = {
         "purple":   cv2.inRange(hsv, *rng(purple)),
         #"blue":   cv2.inRange(hsv, *rng(blue)),
@@ -104,20 +113,24 @@ while cap.isOpened():
 
     update_tracks(detections)
 
-    payload = {"objects": [
-        {"id": tid, "color": t["color"],
-         "x": round(t["x"], 4), "y": round(t["y"], 4),
-         "w": round(t["w"], 4), "h": round(t["h"], 4)}
-        for tid, t in tracks.items() if t["missed"] == 0
-    ]}
+    marker_out = {"mode": mode, "visible": marker is not None, **(marker or {})}
+
+    payload = {
+        "marker": marker_out,
+        "objects": [
+            {"id": tid, "color": t["color"],
+             "x": round(t["x"], 4), "y": round(t["y"], 4),
+             "w": round(t["w"], 4), "h": round(t["h"], 4)}
+            for tid, t in tracks.items() if t["missed"] == 0
+        ],
+    }
     sock.sendto(json.dumps(payload).encode(), address)
 
-    #combined_mask = masks["blue"] | masks["green"] | masks["orange"] | masks["pink"]
+    # --- Debug windows ---
     combined_mask = masks["purple"]
     cv2.imshow("Smooth Map", contour_canvas)
     cv2.imshow("Masks", combined_mask)
-    frame = cv2.flip(frame, 1)
-    cv2.imshow("preview", frame)
+    cv2.imshow("preview", marker_tracker.draw_debug(raw.copy()))
     if cv2.waitKey(1) & 0xFF == 27:
         break
 
