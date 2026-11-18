@@ -4,6 +4,7 @@ import cv2, json, socket
 import numpy
 
 from game_marker import MarkerTracker
+from plane_calibrator import PlaneCalibrator
 
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 address = ('127.0.0.1', 5066)
@@ -33,6 +34,13 @@ MAX_MISSED = 5                   # frames before a track is dropped
 
 # Game-mode marker (all ArUco logic lives in game_marker.py)
 marker_tracker = MarkerTracker(play_id=0, move_id=1, mirror_x=True)
+
+calib = PlaneCalibrator(
+    ref_markers={10: (40, 40), 11: (560, 40), 12: (560, 320), 13: (40, 320)},
+    marker_size_mm=50,            # side of the black square, measure it after printing
+    area_mm=(600, 360),           # play area width x height in mm
+    recalibrate_every=2.0,        # seconds; None = calibrate once and keep it
+)
 
 tracks = {}                      # id -> {"color", "x", "y", "w", "h", "missed"}
 next_id = 0
@@ -72,6 +80,9 @@ while cap.isOpened():
     ok, raw = cap.read()
     if not ok:
         break
+
+    calib.update(raw)            # needs the UNWARPED frame
+    raw = calib.warp(raw)        # unchanged until the first calibration succeeds
 
     # --- Marker / game mode (needs the raw, unmirrored frame) ---
     mode, marker = marker_tracker.update(raw)
@@ -124,15 +135,21 @@ while cap.isOpened():
             for tid, t in tracks.items() if t["missed"] == 0
         ],
     }
-    sock.sendto(json.dumps(payload).encode(), address)
+    if calib.calibrated:         # don't send uncorrected coordinates before the first calibration
+        sock.sendto(json.dumps(payload).encode(), address)
 
     # --- Debug windows ---
     combined_mask = masks["purple"]
     cv2.imshow("Smooth Map", contour_canvas)
     cv2.imshow("Masks", combined_mask)
-    cv2.imshow("preview", marker_tracker.draw_debug(raw.copy()))
-    if cv2.waitKey(1) & 0xFF == 27:
+    preview = marker_tracker.draw_debug(raw.copy())
+    cv2.putText(preview, calib.status, (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+    cv2.imshow("preview", preview)
+    key = cv2.waitKey(1) & 0xFF
+    if key == 27:                # Esc quits
         break
+    if key == ord('c'):          # force a fresh calibration
+        calib.reset()
 
 cap.release()
 sock.close()
