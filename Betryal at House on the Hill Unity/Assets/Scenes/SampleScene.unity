@@ -289,7 +289,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< HEAD
 --- !u!1001 &117303964
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -347,7 +346,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7bcbf636ecf62a348b0d8ba18852daff, type: 3}
-=======
 --- !u!1 &320501692
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,7 +421,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 320501692}
   m_CullTransparentMesh: 1
->>>>>>> 40da2f1f315ea8af693d8e8c569b865bceb07200
 --- !u!1 &454856148
 GameObject:
   m_ObjectHideFlags: 0
@@ -2101,7 +2098,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
-<<<<<<< HEAD
 --- !u!1001 &2035591409
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2216,7 +2212,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 45ee6d52f44c580428d943ea57fc35aa, type: 3}
-=======
 --- !u!1 &2031548676
 GameObject:
   m_ObjectHideFlags: 0
@@ -2295,7 +2290,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2031548676}
   m_CullTransparentMesh: 1
->>>>>>> 40da2f1f315ea8af693d8e8c569b865bceb07200
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
