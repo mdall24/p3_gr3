@@ -56,10 +56,14 @@ public class UITilesCount : MonoBehaviour
     private void UpdateInterface()
     {
     
-        TXTTileCount.text = "Remaning Tiles: " + TotalTileCount;
-        TXTTileCountUpper.text = "Remaning Upper Tiles: " + UpperTileCount;
-        TXTTileCountGround.text = "Remaning Ground Tiles: " + GroundTileCount;
-        TXTTileCountBasement.text = "Remaning Basement Tiles: " + BasementTileCount;
+        // TXTTileCount.text = "Remaning Tiles: " + TotalTileCount;
+        // TXTTileCountUpper.text = "Remaning Upper Tiles: " + UpperTileCount;
+        // TXTTileCountGround.text = "Remaning Ground Tiles: " + GroundTileCount;
+        // TXTTileCountBasement.text = "Remaning Basement Tiles: " + BasementTileCount;
+        TXTTileCount.text = "Total: " + TotalTileCount;
+        TXTTileCountUpper.text = "Upper: " + UpperTileCount;
+        TXTTileCountGround.text = "Ground: " + GroundTileCount;
+        TXTTileCountBasement.text = "Basement: " + BasementTileCount;
     }
 
 }
