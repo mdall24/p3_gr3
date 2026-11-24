@@ -23,7 +23,7 @@ public class TileLayout : MonoBehaviour
     public List<TileData> Tiles;
     public TileData[] BlueprintsStartingTiles;
     public List<TileData> StartingTiles;
-    public UITilesCount UITiles;
+    //public UITilesCount UITiles;
     public TileData[] ErrorTiles;
     public int GridOffset;
     public int GridSize;
@@ -84,7 +84,7 @@ public class TileLayout : MonoBehaviour
 
         }
         print( ValidUpper + " " + ValidGround + " " + ValidBasement);
-        UITiles.GernerateInterface(Tiles.Count, ValidUpper, ValidGround, ValidBasement);
+        //UITiles.GernerateInterface(Tiles.Count, ValidUpper, ValidGround, ValidBasement);
     }
     public void SetTileAt(int x, int y, TileData Tile, GameObject Visual)
     {

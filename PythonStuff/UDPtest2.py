@@ -88,7 +88,9 @@ while cap.isOpened():
     mode, marker = marker_tracker.update(raw)
 
     # --- Colour detection (mirrored frame) ---
-    frame = cv2.flip(raw, 1)
+    
+    frame = cv2.flip(raw, 0)
+    frame = cv2.flip(frame, 1)
     #frame = cv2.blur(frame, (5, 5))
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
@@ -135,8 +137,7 @@ while cap.isOpened():
             for tid, t in tracks.items() if t["missed"] == 0
         ],
     }
-    if calib.calibrated:         # don't send uncorrected coordinates before the first calibration
-        sock.sendto(json.dumps(payload).encode(), address)
+    sock.sendto(json.dumps(payload).encode(), address)
 
     # --- Debug windows ---
     combined_mask = masks["purple"]
