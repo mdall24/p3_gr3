@@ -14,7 +14,7 @@ cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))  # needed for high
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 cap.set(cv2.CAP_PROP_AUTO_EXPOSURE, 0)
-cap.set(cv2.CAP_PROP_EXPOSURE, -5)
+cap.set(cv2.CAP_PROP_EXPOSURE, -5.5)
 
 # Color boundaries in HSV
 lower_red1 = (0, 140, 20)
@@ -28,7 +28,7 @@ orange = ([9, 150, 0], [26, 255, 255])
 pink = ([140, 150, 50], [170, 255, 255])
 purple = ([127, 50, 0], [153, 255, 255])
 
-MIN_AREA = 300
+MIN_AREA = 250
 MAX_MATCH_DIST = 0.08            # normalized; how far an object may move between frames
 MAX_MISSED = 5                   # frames before a track is dropped
 
