@@ -17,16 +17,7 @@ cap.set(cv2.CAP_PROP_AUTO_EXPOSURE, 0)
 cap.set(cv2.CAP_PROP_EXPOSURE, -5.5)
 
 # Color boundaries in HSV
-lower_red1 = (0, 140, 20)
-lower_red2 = (10, 255, 255)
-upper_red1 = (175, 140, 20)
-upper_red2 = (180, 255, 255)
-
-green = ([40, 90, 0], [65, 255, 255])
-blue = ([100, 150, 0], [140, 255, 255])
-orange = ([9, 150, 0], [26, 255, 255])
-pink = ([140, 150, 50], [170, 255, 255])
-purple = ([127, 50, 0], [153, 255, 255])
+purple = ([127, 50, 50], [153, 255, 255])
 
 MIN_AREA = 250
 MAX_MATCH_DIST = 0.08            # normalized; how far an object may move between frames
@@ -96,11 +87,6 @@ while cap.isOpened():
 
     masks = {
         "purple":   cv2.inRange(hsv, *rng(purple)),
-        #"blue":   cv2.inRange(hsv, *rng(blue)),
-        #"green":  cv2.inRange(hsv, *rng(green)),
-        #"orange": cv2.inRange(hsv, *rng(orange)),
-        #"pink":   cv2.inRange(hsv, *rng(pink)),
-        #"red":    cv2.inRange(hsv, lower_red1, lower_red2) | cv2.inRange(hsv, upper_red1, upper_red2),
     }
 
     fh, fw = frame.shape[:2]
