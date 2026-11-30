@@ -22,6 +22,8 @@ MonoBehaviour:
   EDoor: 0
   SDoor: 1
   WDoor: 0
+  Description: When exiting, you must attempt a Sanity roll of 4+. If you fail, lose
+    1 Knowledge (but continue moving).
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
   Rotation: 0

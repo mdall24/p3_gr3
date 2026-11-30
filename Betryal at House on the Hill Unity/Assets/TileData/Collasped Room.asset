@@ -22,6 +22,9 @@ MonoBehaviour:
   EDoor: 1
   SDoor: 1
   WDoor: 1
+  Description: You must attempt a Speed roll of 5+ to avoid falling. If you fail
+    the roll, draw a basement tile and put it in play. You fall there and take 1
+    die of physical damage.
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
   Rotation: 0

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Events;
 
 public class TileGenerator : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class TileGenerator : MonoBehaviour
     public GameObject LastPlaced;
     public TileData LastPlacedData;
     public bool WaitingForPlacement = false;
+    public UnityEvent onPlacingTile; // Creates a clickable '+' box in the Unity Inspector
 
     [SerializeField]
     private GhostTileGeneration GhostTile;
@@ -219,6 +221,8 @@ public class TileGenerator : MonoBehaviour
         Map.SetTileAt(x,y, LastPlacedData, LastPlaced);
 
         print("Generated Tile:" + LastPlacedData.Id + " At position: (" + (x+Map.GridOffset) + ", " + (y+Map.GridOffset) + ")");
+
+        onPlacingTile?.Invoke(); // the '?' checks if anything is listening
 
         WaitingForPlacement = false;
         LastPlaced = null;
