@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 public class GhostTileGeneration : MonoBehaviour
 {
@@ -33,8 +32,9 @@ public class GhostTileGeneration : MonoBehaviour
         GhostTile = Instantiate(GhostPrefap);
     }
 
-    public void UpdatePosition(Vector3 Pos)
+    public void UpdatePosition(int x, int y)
     {
+        Vector3 Pos = new Vector3(x,y,0);
         GhostTile.transform.position = Pos;
     }
     public bool UpdateGhostCycle()

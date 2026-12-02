@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
@@ -35,8 +34,20 @@ public class TileGenerator : MonoBehaviour
     }
     public void Update()
     {
+        if (WaitingForPlacement)
+        {   
+            GhostTile.Visibility(false);
+
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                Rotate();
+            }
+            if (Mouse.current.rightButton.wasPressedThisFrame)
+            {
+                ConfirmPlacement();
+            }
+        } 
     }
-    
     public void Action(List<Vector3> Positions)
     {
         for(int i = 0; i < Positions.Count; i++)
@@ -44,45 +55,22 @@ public class TileGenerator : MonoBehaviour
             Vector3 Position = Positions[i];
             int PosX = Mathf.RoundToInt(Position.x);
             int PosY = Mathf.RoundToInt(Position.y);
-
+            
             bool IsOccupied = Map.Occupied(PosX,PosY);
-            Vector3 Position3d = new Vector3(PosX,PosY,0);
-            GhostTile.UpdatePosition(Position3d);
-
-            if (WaitingForPlacement)
-            {   
-                GhostTile.Visibility(false);
-
-                if (Mouse.current.leftButton.wasPressedThisFrame)
-                {
-                    if(IsPendingAt(PosX,PosY))
-                    {
-                        Rotate();
-                    }
-                }
-
-                if (Mouse.current.rightButton.wasPressedThisFrame)
-                {
-                    ConfirmPlacement();
-                }
-
-            } 
-            else 
+            GhostTile.UpdatePosition(PosX, PosY);
+            
+            if (IsOccupied)
             {
-                if (IsOccupied)
+                GhostTile.Visibility(false);
+                TimerReset();
+            }
+            else
+            {
+                GhostTile.Visibility(true);
+                GhostTile.UpdateGhostCycle();
+                if (TimerDelay() == true)
                 {
-                    GhostTile.Visibility(false);
-                    Timer = 0;
-                }
-                else
-                {
-                    GhostTile.Visibility(true);
-                    GhostTile.UpdateGhostCycle();
-                    if (TimerDelay() == true)
-                    {
-                    
-                        GenerateTile(PosX, PosY);
-                    }
+                    GenerateTile(PosX, PosY);
                 }
             }
         }
@@ -98,6 +86,18 @@ public class TileGenerator : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    private void TimerReset()
+    {
+        ResetTimer += Time.deltaTime;
+        if (ResetTimer >= ResetTimerDelay)
+        {
+            Timer = 0;
+            ResetTimer = 0;
+            print("Reset Timer");
+        }
+        
     }
     public TileData.Core CalculateFloor(int x, int y)
     {
