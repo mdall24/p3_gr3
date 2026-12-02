@@ -22,6 +22,7 @@ MonoBehaviour:
   EDoor: 0
   SDoor: 1
   WDoor: 0
+  Description: Once per game, if you end your turn here, gain 1 Might.
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
   Rotation: 0
