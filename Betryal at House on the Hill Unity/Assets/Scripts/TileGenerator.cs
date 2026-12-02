@@ -1,6 +1,5 @@
 using System.Collections.Generic;
-using System.Reflection.Metadata.Ecma335;
-using Unity.Collections;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,6 +16,13 @@ public class TileGenerator : MonoBehaviour
     [SerializeField]
     private TileLayout Map;
 
+    [SerializeField]
+    private float Delay;
+    private float Timer;
+
+    [SerializeField]
+    private float ResetTimerDelay;
+    private float ResetTimer;
     private Color Softgreen = new Color(0.4f, 0.8f, 0.4f, 1f);
     private Color Softred = new Color(0.9f, 0.4f, 0.4f, 1f);
    
@@ -27,58 +33,70 @@ public class TileGenerator : MonoBehaviour
     }
     public void Update()
     {
-        Vector3 MousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        MousePos.z = 0;
-        int PosX = Mathf.RoundToInt(MousePos.x);
-        int PosY = Mathf.RoundToInt(MousePos.y);
-
-        Vector3 MousePosition = new Vector3(PosX, PosY, 0);
-        bool IsOccupied = Map.Occupied(PosX,PosY);
-        GhostTile.UpdatePosition(MousePosition);
-
-        if (WaitingForPlacement)
-        {   
-            GhostTile.Visibility(false);
-
-            if (Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                if(IsPendingAt(PosX,PosY))
-                {
-                    Rotate();
-                }
-            }
-
-            if (Mouse.current.rightButton.wasPressedThisFrame)
-            {
-                ConfirmPlacement();
-            }
-
-        } 
-        else 
+    }
+    
+    public void Action(List<Vector3> Positions)
+    {
+        for(int i = 0; i < Positions.Count; i++)
         {
-            if (IsOccupied)
-            {
+            Vector3 Position = Positions[i];
+            int PosX = Mathf.RoundToInt(Position.x);
+            int PosY = Mathf.RoundToInt(Position.y);
+
+            bool IsOccupied = Map.Occupied(PosX,PosY);
+            Vector3 Position3d = new Vector3(PosX,PosY,0);
+            GhostTile.UpdatePosition(Position3d);
+
+            if (WaitingForPlacement)
+            {   
                 GhostTile.Visibility(false);
-            }
-            else
-            {
-                GhostTile.Visibility(true);
-                GhostTile.UpdateGhostCycle();
-            }
-        
-            if (Mouse.current.leftButton.wasPressedThisFrame)
+
+                if (Mouse.current.leftButton.wasPressedThisFrame)
+                {
+                    if(IsPendingAt(PosX,PosY))
+                    {
+                        Rotate();
+                    }
+                }
+
+                if (Mouse.current.rightButton.wasPressedThisFrame)
+                {
+                    ConfirmPlacement();
+                }
+
+            } 
+            else 
             {
                 if (IsOccupied)
                 {
-                    ChechForRotation(MousePosition);
-                    return;
+                    GhostTile.Visibility(false);
+                    Timer = 0;
                 }
-            
-                GenerateTile(PosX, PosY);
+                else
+                {
+                    GhostTile.Visibility(true);
+                    GhostTile.UpdateGhostCycle();
+                    if (TimerDelay() == true)
+                    {
+                    
+                        GenerateTile(PosX, PosY);
+                    }
+                }
             }
         }
     }
-    
+
+    private bool TimerDelay()
+    {
+        Timer += Time.deltaTime;
+        print(Timer);
+        if (Timer >= Delay)
+        {
+            Timer = 0;
+            return true;
+        }
+        return false;
+    }
     public TileData.Core CalculateFloor(int x, int y)
     {
         TileData North = Map.GetTileAt(x, y + 1);
@@ -198,9 +216,8 @@ public class TileGenerator : MonoBehaviour
             print("That door is going nowhere...just like your future");
             return;     
         }
-        Map.SetTileAt(x,y, LastPlacedData);
+        Map.SetTileAt(x,y, LastPlacedData, LastPlaced);
 
-        LastPlaced.GetComponent<SpriteRenderer>().color = Color.white;
         print("Generated Tile:" + LastPlacedData.Id + " At position: (" + (x+Map.GridOffset) + ", " + (y+Map.GridOffset) + ")");
 
         WaitingForPlacement = false;
@@ -293,7 +310,7 @@ public class TileGenerator : MonoBehaviour
            
             int PosX = Mathf.RoundToInt(NewTile.transform.position.x);
             int PosY = Mathf.RoundToInt(NewTile.transform.position.y);
-            Map.SetTileAt(PosX, PosY, StartTile);
+            Map.SetTileAt(PosX, PosY, StartTile, NewTile);
         }
     }
     public void GenerateTile(int x, int y)
@@ -353,11 +370,10 @@ public class TileGenerator : MonoBehaviour
                     GameObject NewTile = Instantiate(TilePrefap);
                     SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
                     Renderer.sprite = BorderTile.Sprite;
-                    Renderer.color = Color.white;
                     NewTile.transform.position = new Vector3(x-12,y-12,0);
                     int PosX = Mathf.RoundToInt(NewTile.transform.position.x);
                     int PosY = Mathf.RoundToInt(NewTile.transform.position.y);
-                    Map.SetTileAt(PosX, PosY, BorderTile);
+                    Map.SetTileAt(PosX, PosY, BorderTile, NewTile);
 
                 }
             }

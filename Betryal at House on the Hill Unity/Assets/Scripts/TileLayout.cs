@@ -10,11 +10,20 @@ public class TileLayout : MonoBehaviour
     }
 
     public List<TileColumn> Mapping = new List<TileColumn>();
+    
+    public class VisualColumn
+    {
+        
+        public List<GameObject> Objects = new List<GameObject>();
+    }
+
+    public List<VisualColumn> VisualMapping = new List<VisualColumn>();
+
     public TileData[] BlueprintTiles;
     public List<TileData> Tiles;
     public TileData[] BlueprintsStartingTiles;
     public List<TileData> StartingTiles;
-    public UITilesCount UITiles;
+    //public UITilesCount UITiles;
     public TileData[] ErrorTiles;
     public int GridOffset;
     public int GridSize;
@@ -42,11 +51,14 @@ public class TileLayout : MonoBehaviour
         {
             
             TileColumn Column = new TileColumn();
+            VisualColumn Visual = new VisualColumn();
             for (int y = 0; y < GridSize; y++)
             {
                 Column.Colomn.Add(null);
+                Visual.Objects.Add(null);
             }
             Mapping.Add(Column);
+            VisualMapping.Add(Visual);
         }
     } 
     
@@ -72,16 +84,25 @@ public class TileLayout : MonoBehaviour
 
         }
         print( ValidUpper + " " + ValidGround + " " + ValidBasement);
-        UITiles.GernerateInterface(Tiles.Count, ValidUpper, ValidGround, ValidBasement);
+        //UITiles.GernerateInterface(Tiles.Count, ValidUpper, ValidGround, ValidBasement);
     }
-    public void SetTileAt(int x, int y, TileData Tile)
+    public void SetTileAt(int x, int y, TileData Tile, GameObject Visual)
     {
         int PosX = x + GridOffset;
         int PosY = y + GridOffset;
 
         Mapping[PosX].Colomn[PosY] = Tile;
+        VisualMapping[PosX].Objects[PosY] = Visual;
+        
+
+        Tile.pos = new Vector3(x, y, 0);
+
+        UpdateVisual(x,y);
+
+        Visual.GetComponent<SpriteRenderer>().color = Color.white;
+       
         Tiles.Remove(Tile);
-        UITiles.CalculateInterface(Tile.UpperFloor, Tile.GroundFloor, Tile.Basement);
+        //UITiles.CalculateInterface(Tile.UpperFloor, Tile.GroundFloor, Tile.Basement);
 
     }
 
@@ -104,14 +125,80 @@ public class TileLayout : MonoBehaviour
     {
         int PosX = x + GridOffset;
         int PosY = y + GridOffset;
-        TileData temp = Mapping[PosX].Colomn[PosY];
+
+        TileData Tile = Mapping[PosX].Colomn[PosY];
+        GameObject visual = VisualMapping[PosX].Objects[PosY];
+
+        Destroy(visual);
         Mapping[PosX].Colomn[PosY] = null;
-        Tiles.Add(temp);
+        VisualMapping[PosX].Objects[PosY] = null;
     }
 
     public void RemoveTile(string Id)
     {
         return;
+    }
+
+    public void MoveTile(int OldX, int OldY, int NewX, int NewY)
+    {
+        TileData Tile = GetTileAt(OldX, OldY);
+
+        if (Tile == null)
+        {
+            print("i dont know if you have some kind of super power, but its pretty hard to move nothing wouldnt you say?");
+        }
+
+        int OldPosX = OldX + GridOffset;
+        int OldPosY = OldY + GridOffset;
+
+        GameObject Visual = VisualMapping[OldPosX].Objects[OldPosY];
+
+        RemoveTile(OldX, OldY);
+        if (Occupied(NewX, NewY))
+        {
+            RemoveTile(NewX,NewY);
+        }
+
+        SetTileAt(NewX, NewY, Tile, Visual);
+    }
+
+    public void UpdateVisual(int x, int y)
+    {
+        int PosX = x + GridOffset;
+        int PosY = y + GridOffset;
+
+        TileData Tile = Mapping[PosX].Colomn[PosY];
+        GameObject Visual = VisualMapping[PosX].Objects[PosY];
+
+        if (Tile == null || Visual == null)
+        {
+            return;
+        }
+
+        Visual.transform.position = Tile.pos;
+        Visual.transform.rotation = Quaternion.Euler(0,0,-90 * Tile.Rotation);
+
+    }
+
+    public void UpdateVisual()
+    {
+        for (int x = 0; x < GridSize; x++)
+        {
+            for (int y = 0; x < GridSize; x++)
+            {
+                if (Mapping[x].Colomn[y] != null)
+                {
+                    int WorldX = x - GridOffset;
+                    int WorldY = y - GridOffset;
+
+                    UpdateVisual(WorldX, WorldY);
+                }
+                
+            }
+
+        }
+
+
     }
 
     public bool Occupied(int x, int y)

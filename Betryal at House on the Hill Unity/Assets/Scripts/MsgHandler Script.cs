@@ -9,7 +9,7 @@ using UnityEngine.Events;
 using System.Collections.Generic;
 
 
-public class GestureReceiver : MonoBehaviour
+public class MessageReceiver : MonoBehaviour
 {
     [Header("Tracked objects")]
     [SerializeField] GameObject objectPrefab;   // needs a SpriteRenderer
@@ -19,16 +19,16 @@ public class GestureReceiver : MonoBehaviour
 
     readonly Dictionary<int, GameObject> spawned = new();
     readonly Dictionary<int, Vector3> targets = new();
-    readonly Dictionary<int, Rigidbody2D> bodies = new();
+    public readonly Dictionary<int, Rigidbody2D> bodies = new();
     [SerializeField] int port = 5066;
-
-    // Hook these up in the Inspector, or subscribe from other scripts
-    public UnityEvent<string> onGesture;   // passes gesture name
 
     UdpClient client;
     Thread thread;
     volatile bool running;
     readonly ConcurrentQueue<string> queue = new ConcurrentQueue<string>();
+
+    string lastMode = "";
+    float nextPrint;
 
     void Start()
     {
@@ -65,13 +65,9 @@ public class GestureReceiver : MonoBehaviour
         {
             if (json.Contains("\"objects\""))
             {
-                HandleObjects(JsonUtility.FromJson<ObjectsMsg>(json));
-            }
-        else
-            {
-                var msg = JsonUtility.FromJson<GestureMsg>(json);
-                Debug.Log($"{msg.hand}: {msg.gesture}");
-                HandleGesture(msg);
+                var msg = JsonUtility.FromJson<ObjectsMsg>(json);
+                HandleObjects(msg);
+                HandleMarkers(msg);
             }
         }
         catch (ArgumentException e)
@@ -79,6 +75,34 @@ public class GestureReceiver : MonoBehaviour
                 Debug.LogWarning($"Bad JSON \"{json}\": {e.Message}");
             }
         }
+    }
+
+    void HandleMarkers(ObjectsMsg msg)
+    {
+        float printInterval = 0.2f; // Time between prints
+        var m = msg?.marker;
+            if (m == null || string.IsNullOrEmpty(m.mode)) return;
+
+            // Print mode when it changes
+            if (m.mode != lastMode)
+            {
+                lastMode = m.mode;
+                Debug.Log($"Mode: {m.mode}");
+            }
+
+            // Prints marker angle
+            if (!m.visible || Time.time < nextPrint) return;
+
+            if (m.mode == "play")
+            {
+                Debug.Log($"Play angle: {m.angle:F1}");
+                nextPrint = Time.time + printInterval;
+            }
+            else if (m.mode == "move")
+            {
+                Debug.Log($"Move position: ({m.x:F3}, {m.y:F3})");
+                nextPrint = Time.time + printInterval;
+            }
     }
 
     void HandleObjects(ObjectsMsg msg)
@@ -90,7 +114,7 @@ public class GestureReceiver : MonoBehaviour
     {
         seen.Add(o.id);
         Vector3 world = cam.ViewportToWorldPoint(new Vector3(o.x, o.y, zDepth));
-        world.z = 0f;   // keep on the 2D plane
+        world.z = -1f;
 
         if (!spawned.TryGetValue(o.id, out var go))
         {
@@ -102,7 +126,6 @@ public class GestureReceiver : MonoBehaviour
             spawned[o.id] = go;
         }
         targets[o.id] = world;
-
     }
 
     // Remove objects the camera no longer sees
@@ -126,22 +149,11 @@ void FixedUpdate()
     foreach (var kv in bodies)
     {
         var rb = kv.Value;
-        Vector2 next = Vector2.Lerp(rb.position, targets[kv.Key],
+        Vector3 next = Vector3.Lerp(rb.position, targets[kv.Key],
                                     1f - Mathf.Exp(-smoothing * Time.fixedDeltaTime));
         rb.MovePosition(next);
     }
 }
-    void HandleGesture(GestureMsg msg)
-    {
-        switch (msg.gesture)
-        {
-            case "Thumb_Up":    break;
-            case "Open_Palm":   break;
-            case "Closed_Fist": break;
-            case "None":        break;
-        }
-        onGesture?.Invoke(msg.gesture);
-    }
 
     void OnDestroy()
     {
