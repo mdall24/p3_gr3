@@ -22,8 +22,10 @@ MonoBehaviour:
   EDoor: 1
   SDoor: 0
   WDoor: 1
+  Name: CHASM
   Description: You can attempt a Speed roll of 3+ to cross. If you fail, you stop
     moving.
+  Symbol: {fileID: -2846077000304312113, guid: 4183ab5c3306a2c4e9ec2d47df4a976f, type: 3}
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
   Rotation: 0

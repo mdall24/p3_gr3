@@ -22,9 +22,11 @@ MonoBehaviour:
   EDoor: 1
   SDoor: 1
   WDoor: 1
+  Name: COLLAPSED ROOM
   Description: You must attempt a Speed roll of 5+ to avoid falling. If you fail
     the roll, draw a basement tile and put it in play. You fall there and take 1
     die of physical damage.
+  Symbol: {fileID: -2846077000304312113, guid: 4183ab5c3306a2c4e9ec2d47df4a976f, type: 3}
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
   Rotation: 0
