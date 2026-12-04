@@ -129,6 +129,7 @@ while cap.isOpened():
     combined_mask = masks["purple"]
     cv2.imshow("Smooth Map", contour_canvas)
     cv2.imshow("Masks", combined_mask)
+    cv2.imshow("Plane calibrated", raw)
     preview = marker_tracker.draw_debug(raw.copy())
     cv2.putText(preview, calib.status, (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
     cv2.imshow("preview", preview)

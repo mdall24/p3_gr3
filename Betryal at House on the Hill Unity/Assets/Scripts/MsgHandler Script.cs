@@ -151,6 +151,7 @@ void FixedUpdate()
         var rb = kv.Value;
         Vector3 next = Vector3.Lerp(rb.position, targets[kv.Key],
                                     1f - Mathf.Exp(-smoothing * Time.fixedDeltaTime));
+        next = new Vector3(next.x * 1.01f, next.y * 1.05f, next.z);
         rb.MovePosition(next);
     }
 }
