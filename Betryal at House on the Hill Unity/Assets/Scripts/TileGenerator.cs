@@ -42,10 +42,6 @@ public class TileGenerator : MonoBehaviour
             {
                 Rotate();
             }
-            if (Mouse.current.rightButton.wasPressedThisFrame)
-            {
-                ConfirmPlacement();
-            }
         } 
     }
     public void Action(List<Vector3> Positions)
@@ -59,7 +55,8 @@ public class TileGenerator : MonoBehaviour
             bool IsOccupied = Map.Occupied(PosX,PosY);
             GhostTile.UpdatePosition(PosX, PosY);
             
-            if (IsOccupied)
+
+            if (IsOccupied || IsPendingAt(PosX,PosY))
             {
                 GhostTile.Visibility(false);
                 TimerReset();
@@ -70,7 +67,15 @@ public class TileGenerator : MonoBehaviour
                 GhostTile.UpdateGhostCycle();
                 if (TimerDelay() == true)
                 {
+                    if (WaitingForPlacement)
+                    { 
+                    ConfirmPlacement();
+                    }
+                    
+                    if (!WaitingForPlacement)
+                    { 
                     GenerateTile(PosX, PosY);
+                    }
                 }
             }
         }
