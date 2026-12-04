@@ -23,7 +23,7 @@ public class TileLayout : MonoBehaviour
     public List<TileData> Tiles;
     public TileData[] BlueprintsStartingTiles;
     public List<TileData> StartingTiles;
-    //public UITilesCount UITiles;
+    public UITilesCount UITiles;
     public TileData[] ErrorTiles;
     public int GridOffset;
     public int GridSize;
@@ -84,7 +84,7 @@ public class TileLayout : MonoBehaviour
 
         }
         print( ValidUpper + " " + ValidGround + " " + ValidBasement);
-        //UITiles.GernerateInterface(Tiles.Count, ValidUpper, ValidGround, ValidBasement);
+        UITiles.GernerateInterface(Tiles.Count, ValidUpper, ValidGround, ValidBasement);
     }
     public void SetTileAt(int x, int y, TileData Tile, GameObject Visual)
     {
@@ -102,8 +102,30 @@ public class TileLayout : MonoBehaviour
         Visual.GetComponent<SpriteRenderer>().color = Color.white;
        
         Tiles.Remove(Tile);
-        //UITiles.CalculateInterface(Tile.UpperFloor, Tile.GroundFloor, Tile.Basement);
+        UITiles.CalculateInterface(Tile.UpperFloor, Tile.GroundFloor, Tile.Basement);
 
+    }
+
+    public void SetTileAt(int x, int y, TileData Tile, GameObject Visual, bool UI)
+    {
+        int PosX = x + GridOffset;
+        int PosY = y + GridOffset;
+
+        Mapping[PosX].Colomn[PosY] = Tile;
+        VisualMapping[PosX].Objects[PosY] = Visual;
+        
+
+        Tile.pos = new Vector3(x, y, 0);
+
+        UpdateVisual(x,y);
+
+        Visual.GetComponent<SpriteRenderer>().color = Color.white;
+       
+        Tiles.Remove(Tile);
+
+        if(UI == true){
+        UITiles.CalculateInterface(Tile.UpperFloor, Tile.GroundFloor, Tile.Basement);
+        }
     }
 
     public TileData GetTileAt(int x, int y)

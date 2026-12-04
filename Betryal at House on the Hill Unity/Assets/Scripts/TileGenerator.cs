@@ -241,7 +241,6 @@ public class TileGenerator : MonoBehaviour
         }
         return true;
     }
-    
     public bool SecurityCheck(int x, int y, TileData.Core Floor)
     {
         if(WaitingForPlacement)
@@ -381,8 +380,7 @@ public class TileGenerator : MonoBehaviour
                     NewTile.transform.position = new Vector3(x-12,y-12,0);
                     int PosX = Mathf.RoundToInt(NewTile.transform.position.x);
                     int PosY = Mathf.RoundToInt(NewTile.transform.position.y);
-                    Map.SetTileAt(PosX, PosY, BorderTile, NewTile);
-
+                    Map.SetTileAt(PosX, PosY, BorderTile, NewTile, false);
                 }
             }
         }
