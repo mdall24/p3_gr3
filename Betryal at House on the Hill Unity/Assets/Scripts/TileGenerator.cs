@@ -37,12 +37,12 @@ public class TileGenerator : MonoBehaviour
         if (WaitingForPlacement)
         {   
             GhostTile.Visibility(false);
-
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
                 Rotate();
             }
         } 
+        TimerReset();
     }
     public void Action(List<Vector3> Positions)
     {
@@ -59,7 +59,6 @@ public class TileGenerator : MonoBehaviour
             if (IsOccupied || IsPendingAt(PosX,PosY))
             {
                 GhostTile.Visibility(false);
-                TimerReset();
             }
             else
             {
@@ -71,8 +70,7 @@ public class TileGenerator : MonoBehaviour
                     { 
                     ConfirmPlacement();
                     }
-                    
-                    if (!WaitingForPlacement)
+                    else
                     { 
                     GenerateTile(PosX, PosY);
                     }
@@ -84,9 +82,10 @@ public class TileGenerator : MonoBehaviour
     private bool TimerDelay()
     {
         Timer += Time.deltaTime;
-        print(Timer);
+        print("Timer is: " + Timer);
         if (Timer >= Delay)
         {
+            print("Timer been confirmed");
             Timer = 0;
             return true;
         }
