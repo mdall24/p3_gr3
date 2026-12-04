@@ -14,7 +14,9 @@ public class TileData : ScriptableObject
     public bool EDoor;
     public bool SDoor;
     public bool WDoor;
+    public string Name;
     public string Description;
+    public Sprite Symbol;
     public enum Core
     {   
         Unknown,

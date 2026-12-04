@@ -7,6 +7,7 @@ public class MenuHelper : MonoBehaviour
     [SerializeField]
     private GameObject GeneratorOBJ;
     private TileGenerator tileGenerator;
+    [SerializeField] GameObject SymbolBG;
 
     // public string TileID, TileDescription;
 
@@ -14,10 +15,12 @@ public class MenuHelper : MonoBehaviour
     [SerializeField] TextMeshProUGUI TXTTileId;
     [SerializeField] TextMeshProUGUI TXTTileDescription;
     [SerializeField] Image IMGTileSprite;
+    Image IMGSymbolSprite;
 
     void Start()
     {
         tileGenerator = GeneratorOBJ.GetComponent<TileGenerator>();
+        IMGSymbolSprite = SymbolBG.GetComponent<Image>();
     }
 
     public void GetSetLastTileData(){
@@ -25,7 +28,8 @@ public class MenuHelper : MonoBehaviour
         // TileDescription = tileGenerator.LastPlacedData.Description;
 
         IMGTileSprite.sprite = tileGenerator.LastPlacedData.Sprite;
-        TXTTileId.text = "" + tileGenerator.LastPlacedData.Id;
+        TXTTileId.text = "" + tileGenerator.LastPlacedData.Name;
+        IMGSymbolSprite.sprite = tileGenerator.LastPlacedData.Symbol;
         if (string.IsNullOrEmpty(tileGenerator.LastPlacedData.Description)){
             TXTTileDescription.text = "No Description";
         }
