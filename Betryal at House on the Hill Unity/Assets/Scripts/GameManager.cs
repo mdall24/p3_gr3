@@ -28,8 +28,8 @@ public class GameManager : MonoBehaviour
         if(Angle < RotationTargetLow || Angle > RotationTargetHigh)
         {
             TileGeneration.Rotate();
-            RotationTargetHigh = Angle + 20;
-            RotationTargetLow = Angle - 20;
+            RotationTargetHigh = Angle + 90;
+            RotationTargetLow = Angle - 90;
         }
     }
 }

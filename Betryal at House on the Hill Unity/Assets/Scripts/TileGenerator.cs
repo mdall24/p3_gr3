@@ -410,15 +410,19 @@ public class TileGenerator : MonoBehaviour
     }
     public void Rotate()
     {
-        LastPlaced.transform.Rotate(0,0,-90,Space.Self);
-        LastPlacedData.Rotation = (LastPlacedData.Rotation + 1) % 4;
+        if (WaitingForPlacement)
+        {
+            LastPlaced.transform.Rotate(0,0,-90,Space.Self);
+            LastPlacedData.Rotation = (LastPlacedData.Rotation + 1) % 4;
 
-        int x = Mathf.RoundToInt(LastPlaced.transform.position.x);
-        int y = Mathf.RoundToInt(LastPlaced.transform.position.y);
+            int x = Mathf.RoundToInt(LastPlaced.transform.position.x);
+            int y = Mathf.RoundToInt(LastPlaced.transform.position.y);
 
-        UpdatePlacementColor(x,y);
+            UpdatePlacementColor(x,y);
 
-        print("Tile is rotating to ccorrect oriantation");
+            print("Tile is rotating to ccorrect oriantation");
+        }
+        
     }
     public void UpdatePlacementColor(int x, int y)
     {
