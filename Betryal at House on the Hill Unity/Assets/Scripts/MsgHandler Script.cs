@@ -7,6 +7,8 @@ using System.Threading;
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine.Assertions.Must;
 
 
 public class MessageReceiver : MonoBehaviour
@@ -20,6 +22,8 @@ public class MessageReceiver : MonoBehaviour
     readonly Dictionary<int, GameObject> spawned = new();
     readonly Dictionary<int, Vector3> targets = new();
     public readonly Dictionary<int, Rigidbody2D> bodies = new();
+
+    public float RotationAngle;
     [SerializeField] int port = 5066;
 
     UdpClient client;
@@ -96,6 +100,7 @@ public class MessageReceiver : MonoBehaviour
             if (m.mode == "play")
             {
                 Debug.Log($"Play angle: {m.angle:F1}");
+                RotationAngle = m.angle;
                 nextPrint = Time.time + printInterval;
             }
             else if (m.mode == "move")
@@ -104,7 +109,6 @@ public class MessageReceiver : MonoBehaviour
                 nextPrint = Time.time + printInterval;
             }
     }
-
     void HandleObjects(ObjectsMsg msg)
 {
     if (cam == null) cam = Camera.main;
