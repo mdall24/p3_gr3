@@ -18,15 +18,17 @@ public class TileLayout : MonoBehaviour
     }
 
     public List<VisualColumn> VisualMapping = new List<VisualColumn>();
-
     public TileData[] BlueprintTiles;
     public List<TileData> Tiles;
     public TileData[] BlueprintsStartingTiles;
     public List<TileData> StartingTiles;
     public UITilesCount UITiles;
     public TileData[] ErrorTiles;
+    public TileData ForcedTile;
     public int GridOffset;
     public int GridSize;
+
+
 
     void Start()
     {
@@ -88,22 +90,7 @@ public class TileLayout : MonoBehaviour
     }
     public void SetTileAt(int x, int y, TileData Tile, GameObject Visual)
     {
-        int PosX = x + GridOffset;
-        int PosY = y + GridOffset;
-
-        Mapping[PosX].Colomn[PosY] = Tile;
-        VisualMapping[PosX].Objects[PosY] = Visual;
-        
-
-        Tile.pos = new Vector3(x, y, 0);
-
-        UpdateVisual(x,y);
-
-        Visual.GetComponent<SpriteRenderer>().color = Color.white;
-       
-        Tiles.Remove(Tile);
-        UITiles.CalculateInterface(Tile.UpperFloor, Tile.GroundFloor, Tile.Basement);
-
+         SetTileAt(x, y, Tile, Visual, true);
     }
 
     public void SetTileAt(int x, int y, TileData Tile, GameObject Visual, bool UI)
@@ -120,7 +107,13 @@ public class TileLayout : MonoBehaviour
         UpdateVisual(x,y);
 
         Visual.GetComponent<SpriteRenderer>().color = Color.white;
-       
+
+        if(Tile == ForcedTile)
+        {
+            ForcedTile = null;
+            UI = false;
+        }
+
         Tiles.Remove(Tile);
 
         if(UI == true){
@@ -184,6 +177,22 @@ public class TileLayout : MonoBehaviour
         SetTileAt(NewX, NewY, Tile, Visual);
     }
 
+    public bool ForceTile(int x, int y)
+    {
+        TileData Tile = GetTileAt(x, y);
+
+        if (Tile == null || ForcedTile != null)
+        {
+            return false;
+        }
+
+        ForcedTile = Tile;
+
+        RemoveTile(x, y);
+
+        return true;
+    }
+
     public void UpdateVisual(int x, int y)
     {
         int PosX = x + GridOffset;
@@ -242,6 +251,11 @@ public class TileLayout : MonoBehaviour
 
     public TileData RandomFromList(TileData.Core Floor)
     {
+        if (ForcedTile != null)
+        {
+            return ForcedTile;
+        }
+
         List<TileData> ValidTiles = new List<TileData>();
         foreach (TileData Tile in Tiles)
         {
@@ -262,6 +276,12 @@ public class TileLayout : MonoBehaviour
 
     public TileData RandomNearBorder(TileData.Core Floor)
     {
+
+     if (ForcedTile != null)
+        {
+            return ForcedTile;
+        }
+
         List<TileData> ValidTiles = new List<TileData>();
         foreach (TileData Tile in Tiles)
         {

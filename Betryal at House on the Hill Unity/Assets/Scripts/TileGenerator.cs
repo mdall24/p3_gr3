@@ -55,7 +55,8 @@ public class TileGenerator : MonoBehaviour
             bool IsOccupied = Map.Occupied(PosX,PosY);
             GhostTile.UpdatePosition(PosX, PosY);
             
-
+            
+            CheckForElevator(PosX, PosY);
             if (IsOccupied || IsPendingAt(PosX,PosY))
             {
                 GhostTile.Visibility(false);
@@ -78,7 +79,6 @@ public class TileGenerator : MonoBehaviour
             }
         }
     }
-
     private bool TimerDelay()
     {
         Timer += Time.deltaTime;
@@ -91,7 +91,6 @@ public class TileGenerator : MonoBehaviour
         }
         return false;
     }
-
     private void TimerReset()
     {
         ResetTimer += Time.deltaTime;
@@ -249,7 +248,7 @@ public class TileGenerator : MonoBehaviour
             return false;
         }
 
-        if(Map.Tiles.Count <= 0)
+        if (Map.Tiles.Count <= 0 && Map.ForcedTile == null)
         {
             print("All tiles have been placed inside the house.... or there was no to begin with");
             return false;
@@ -385,7 +384,6 @@ public class TileGenerator : MonoBehaviour
             }
         }
     }
-
     public bool IsPendingAt(int x, int y)
     {
         if(WaitingForPlacement == false)
@@ -407,6 +405,27 @@ public class TileGenerator : MonoBehaviour
             }
         }
 
+    }
+    public bool CheckForElevator(int x, int y)
+    {
+        TileData Tile = Map.GetTileAt(x, y);
+
+        if (Tile == null || WaitingForPlacement)
+        {
+            return false;
+        }
+
+        if (Tile.Id == "Tile_031")
+        {
+            if (Map.ForceTile(x, y))
+            {
+                Timer = 0;
+                print("Elevator Got Detected");
+                return true;
+            }
+        }
+
+        return false;
     }
     public void Rotate()
     {
