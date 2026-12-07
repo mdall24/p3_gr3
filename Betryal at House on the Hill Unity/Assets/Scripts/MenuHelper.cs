@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.Tilemaps;
 
 public class MenuHelper : MonoBehaviour
 {
@@ -47,14 +48,16 @@ public class MenuHelper : MonoBehaviour
         // int y = Mathf.RoundToInt(Position.y);
         TileData tileMoveTo = tileLayout.GetTileAt(x,y);
 
-        IMGTileSprite.sprite = tileMoveTo.Sprite;
-        TXTTileId.text = "" + tileMoveTo.Name;
-        IMGSymbolSprite.sprite = tileMoveTo.Symbol;
-        if (string.IsNullOrEmpty(tileMoveTo.Description)){
-            TXTTileDescription.text = "No Description";
-        }
-        else {
-            TXTTileDescription.text = "" + tileMoveTo.Description;
+        if(tileMoveTo != null){
+            IMGTileSprite.sprite = tileMoveTo.Sprite;
+            TXTTileId.text = "" + tileMoveTo.Name;
+            IMGSymbolSprite.sprite = tileMoveTo.Symbol;
+            if (string.IsNullOrEmpty(tileMoveTo.Description)){
+                TXTTileDescription.text = "No Description";
+            }
+            else {
+                TXTTileDescription.text = "" + tileMoveTo.Description;
+            }
         }
     }
 }
