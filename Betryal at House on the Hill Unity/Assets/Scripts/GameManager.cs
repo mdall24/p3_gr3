@@ -37,10 +37,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (Mouse.current.rightButton.wasPressedThisFrame)
-        {
-            PlayerMovement.UpdatePositions(Positions);
-            PlayerMovement.CheckPositions();
-        }
+        PlayerMovement.UpdatePositions(Positions);
+        PlayerMovement.CheckPositions();
     }
 }
