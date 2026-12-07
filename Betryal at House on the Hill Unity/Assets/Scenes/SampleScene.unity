@@ -695,6 +695,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuHelper
   GeneratorOBJ: {fileID: 1151455400}
+  TileMap: {fileID: 1042683794}
   SymbolBG: {fileID: 1744091909}
   TXTTileId: {fileID: 1815572482}
   TXTTileDescription: {fileID: 672216373}
@@ -1100,6 +1101,7 @@ MonoBehaviour:
   cam: {fileID: 519420031}
   smoothing: 50
   zDepth: -1
+  RotationAngle: 0
   port: 5066
 --- !u!4 &563330349
 Transform:
