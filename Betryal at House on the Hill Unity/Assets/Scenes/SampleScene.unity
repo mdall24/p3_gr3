@@ -695,6 +695,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuHelper
   GeneratorOBJ: {fileID: 1151455400}
+  TileMap: {fileID: 1042683794}
   SymbolBG: {fileID: 1744091909}
   TXTTileId: {fileID: 1815572482}
   TXTTileDescription: {fileID: 672216373}
@@ -1077,6 +1078,7 @@ GameObject:
   - component: {fileID: 563330349}
   - component: {fileID: 563330348}
   - component: {fileID: 563330350}
+  - component: {fileID: 563330351}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1100,6 +1102,7 @@ MonoBehaviour:
   cam: {fileID: 519420031}
   smoothing: 50
   zDepth: -1
+  RotationAngle: 0
   port: 5066
 --- !u!4 &563330349
 Transform:
@@ -1130,6 +1133,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   PlayerDetection: {fileID: 563330348}
   TileGeneration: {fileID: 1151455401}
+  PlayerMovement: {fileID: 563330351}
+--- !u!114 &563330351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563330347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab33a7714e08a894eaa79a2b8df853f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  Map: {fileID: 1042683795}
+  Description: {fileID: 309540231}
 --- !u!1 &568924922
 GameObject:
   m_ObjectHideFlags: 0

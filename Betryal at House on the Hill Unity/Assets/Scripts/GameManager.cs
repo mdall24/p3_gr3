@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEngine.InputSystem;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public MessageReceiver PlayerDetection;
     public TileGenerator TileGeneration;
+    public PlayerMovement PlayerMovement;
     private List<Vector3> Positions = new List<Vector3>();
     private float RotationTargetLow;
     private float RotationTargetHigh;
@@ -31,5 +33,11 @@ public class GameManager : MonoBehaviour
             RotationTargetHigh = Angle + 90;
             RotationTargetLow = Angle - 90;
         }
+    }
+
+    void Update()
+    {
+        PlayerMovement.UpdatePositions(Positions);
+        PlayerMovement.CheckPositions();
     }
 }

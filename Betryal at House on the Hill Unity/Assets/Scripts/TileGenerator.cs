@@ -82,7 +82,6 @@ public class TileGenerator : MonoBehaviour
     private bool TimerDelay()
     {
         Timer += Time.deltaTime;
-        print("Timer is: " + Timer);
         if (Timer >= Delay)
         {
             print("Timer been confirmed");

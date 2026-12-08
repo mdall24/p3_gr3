@@ -1,12 +1,16 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.Tilemaps;
 
 public class MenuHelper : MonoBehaviour
 {
     [SerializeField]
     private GameObject GeneratorOBJ;
     private TileGenerator tileGenerator;
+    [SerializeField]
+    private GameObject TileMap;
+    private TileLayout tileLayout;
     [SerializeField] GameObject SymbolBG;
 
     // public string TileID, TileDescription;
@@ -20,6 +24,7 @@ public class MenuHelper : MonoBehaviour
     void Start()
     {
         tileGenerator = GeneratorOBJ.GetComponent<TileGenerator>();
+        tileLayout = TileMap.GetComponent<TileLayout>();
         IMGSymbolSprite = SymbolBG.GetComponent<Image>();
     }
 
@@ -35,6 +40,24 @@ public class MenuHelper : MonoBehaviour
         }
         else {
             TXTTileDescription.text = "" + tileGenerator.LastPlacedData.Description;
+        }
+    }
+    public void GetSetLastTileData(int x, int y){
+        // Vector3 Position = Positions[i]; // hvis argument er istedet en vector3.
+        // int x = Mathf.RoundToInt(Position.x);
+        // int y = Mathf.RoundToInt(Position.y);
+        TileData tileMoveTo = tileLayout.GetTileAt(x,y);
+
+        if(tileMoveTo != null){
+            IMGTileSprite.sprite = tileMoveTo.Sprite;
+            TXTTileId.text = "" + tileMoveTo.Name;
+            IMGSymbolSprite.sprite = tileMoveTo.Symbol;
+            if (string.IsNullOrEmpty(tileMoveTo.Description)){
+                TXTTileDescription.text = "No Description";
+            }
+            else {
+                TXTTileDescription.text = "" + tileMoveTo.Description;
+            }
         }
     }
 }
