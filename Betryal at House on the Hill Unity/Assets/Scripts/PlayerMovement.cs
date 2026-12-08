@@ -7,10 +7,11 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField]
     private TileLayout Map;
-
+    
     [SerializeField]
     private MenuHelper Description;
 
+    [SerializeField]
     private SpecialTiles Elevator;
     private List<Vector3> PlayerPositions = new List<Vector3>();
     private List<Vector3> FormerPlayerPositions = new List<Vector3>();
@@ -39,14 +40,12 @@ public class PlayerMovement : MonoBehaviour
         for(int i = 0; i < PlayerPositions.Count; i++)
         {
             bool Match = false;
-            print("Player Is At :" + PlayerPositions[i]);
             for(int j = 0; j < FormerPlayerPositions.Count; j++)
             {
                 if(PlayerPositions[i] == FormerPlayerPositions[j])
                 {
                     Match = true;
                 }
-                print("Player Was At :" + FormerPlayerPositions[j]);
             } 
             
             if(Match == false)
