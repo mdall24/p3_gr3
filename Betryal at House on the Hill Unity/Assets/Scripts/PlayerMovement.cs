@@ -7,8 +7,11 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField]
     private TileLayout Map;
+
     [SerializeField]
     private MenuHelper Description;
+
+    private SpecialTiles Elevator;
     private List<Vector3> PlayerPositions = new List<Vector3>();
     private List<Vector3> FormerPlayerPositions = new List<Vector3>();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -52,6 +55,7 @@ public class PlayerMovement : MonoBehaviour
                 int PosX = Mathf.RoundToInt(PlayerPositions[i].x);
                 int PosY = Mathf.RoundToInt(PlayerPositions[i].y);
                 Description.GetSetLastTileData(PosX, PosY);
+                Elevator.CheckForElevator(PosX, PosY);
                 return true;
             }
         }

@@ -55,8 +55,6 @@ public class TileGenerator : MonoBehaviour
             bool IsOccupied = Map.Occupied(PosX,PosY);
             GhostTile.UpdatePosition(PosX, PosY);
             
-            
-            CheckForElevator(PosX, PosY);
             if (IsOccupied || IsPendingAt(PosX,PosY))
             {
                 GhostTile.Visibility(false);
@@ -82,6 +80,7 @@ public class TileGenerator : MonoBehaviour
     private bool TimerDelay()
     {
         Timer += Time.deltaTime;
+        print("Timer is: " + Timer);
         if (Timer >= Delay)
         {
             print("Timer been confirmed");
@@ -404,27 +403,6 @@ public class TileGenerator : MonoBehaviour
             }
         }
 
-    }
-    public bool CheckForElevator(int x, int y)
-    {
-        TileData Tile = Map.GetTileAt(x, y);
-
-        if (Tile == null || WaitingForPlacement)
-        {
-            return false;
-        }
-
-        if (Tile.Id == "Tile_031")
-        {
-            if (Map.ForceTile(x, y))
-            {
-                Timer = 0;
-                print("Elevator Got Detected");
-                return true;
-            }
-        }
-
-        return false;
     }
     public void Rotate()
     {
