@@ -108,6 +108,7 @@ public class MessageReceiver : MonoBehaviour
                 Debug.Log($"Move position: ({m.x:F3}, {m.y:F3})");
                 nextPrint = Time.time + printInterval;
             }
+
     }
     void HandleObjects(ObjectsMsg msg)
 {

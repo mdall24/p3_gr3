@@ -1,7 +1,6 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEngine.InputSystem;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class GameManager : MonoBehaviour
 {
@@ -11,6 +10,7 @@ public class GameManager : MonoBehaviour
     private List<Vector3> Positions = new List<Vector3>();
     private float RotationTargetLow;
     private float RotationTargetHigh;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour
             Positions.Add(PlayerPosition);
             TileGeneration.Action(Positions);
         }
+
         float Angle = PlayerDetection.RotationAngle;
         if(Angle < RotationTargetLow || Angle > RotationTargetHigh)
         {

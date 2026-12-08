@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
+using Unity.Collections;
 
 public class TileGenerator : MonoBehaviour
 {
@@ -16,6 +17,11 @@ public class TileGenerator : MonoBehaviour
 
     [SerializeField]
     private TileLayout Map;
+
+    private bool MoveMode = false;
+    private Vector3 OldPos;
+    private Vector3 NewPos;
+    private TileData.Core Floor;
 
     [SerializeField]
     private float Delay;
@@ -43,6 +49,48 @@ public class TileGenerator : MonoBehaviour
             }
         } 
         TimerReset();
+
+
+        //Replacement for movement boardpiece detecting
+
+        Vector3 MousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            MousePos.z = 0;
+            int PosX = Mathf.RoundToInt(MousePos.x);
+            int PosY = Mathf.RoundToInt(MousePos.y);
+
+        if (Mouse.current.rightButton.wasPressedThisFrame)
+        {
+
+            if(WaitingForPlacement)
+            {
+                print("You dont have the braincells for multitasking....Finish your other task first");
+                return;
+            }
+
+            if(MoveMode == true)
+            {
+                MoveMode = false;
+                return;
+            }
+
+            if(Map.GetTileAt(PosX,PosY) == null){
+                return;
+            }
+
+            Floor = Map.GetTileAt(PosX,PosY).FloorPosition;
+            OldPos = new Vector3(PosX,PosY,0);
+            MoveMode = true;
+        }
+
+        if(MoveMode == true)
+        {
+            NewPos = new Vector3(PosX,PosY,0);
+            if(NewPos != OldPos)
+            {
+                Map.MoveFloor((int)NewPos.x - (int)OldPos.x, (int)NewPos.y - (int)OldPos.y, Floor);
+            }
+            OldPos = NewPos;
+        }
     }
     public void Action(List<Vector3> Positions)
     {
@@ -239,6 +287,11 @@ public class TileGenerator : MonoBehaviour
     }
     public bool SecurityCheck(int x, int y, TileData.Core Floor)
     {
+        if(MoveMode == true)
+        {
+            print("YAWEAWEOAKWEOKWAEO");
+            return false;
+        }
         if(WaitingForPlacement)
         {
             print("You dont have the braincells for multitasking....Finish your other task first");

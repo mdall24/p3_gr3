@@ -18,13 +18,13 @@ MonoBehaviour:
   UpperFloor: 0
   Basement: 0
   DoorCount: 1
-  NDoor: 0
+  NDoor: 1
   EDoor: 0
-  SDoor: 1
-  WDoor: 1
+  SDoor: 0
+  WDoor: 0
   Name: OUTSIDE
   Description: 
   Symbol: {fileID: -2846077000304312113, guid: 4183ab5c3306a2c4e9ec2d47df4a976f, type: 3}
-  FloorPosition: 0
+  FloorPosition: 2
   pos: {x: 0, y: 0, z: 0}
   Rotation: 1

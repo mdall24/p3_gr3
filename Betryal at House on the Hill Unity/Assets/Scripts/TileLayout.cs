@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Tilemaps;
 
 public class TileLayout : MonoBehaviour
 {
@@ -63,8 +64,7 @@ public class TileLayout : MonoBehaviour
             VisualMapping.Add(Visual);
         }
     } 
-    
-    private void GernerateInterfaceData()
+    private void GernerateInterfaceData()   
     {
         int ValidUpper = 0;
         int ValidGround = 0;
@@ -88,11 +88,11 @@ public class TileLayout : MonoBehaviour
         print( ValidUpper + " " + ValidGround + " " + ValidBasement);
         UITiles.GernerateInterface(Tiles.Count, ValidUpper, ValidGround, ValidBasement);
     }
+
     public void SetTileAt(int x, int y, TileData Tile, GameObject Visual)
     {
          SetTileAt(x, y, Tile, Visual, true);
     }
-
     public void SetTileAt(int x, int y, TileData Tile, GameObject Visual, bool UI)
     {
         int PosX = x + GridOffset;
@@ -120,7 +120,10 @@ public class TileLayout : MonoBehaviour
         UITiles.CalculateInterface(Tile.UpperFloor, Tile.GroundFloor, Tile.Basement);
         }
     }
-
+    public void SetTileAtGrid(int x, int y, TileData Tile, GameObject Visual, bool UI)
+    {
+        SetTileAt(x - GridOffset, y - GridOffset, Tile, Visual, UI);
+    }
     public TileData GetTileAt(int x, int y)
     {
         int PosX = x + GridOffset;
@@ -136,19 +139,22 @@ public class TileLayout : MonoBehaviour
 
     }
 
-    public void RemoveTile(int x, int y)
-    {
+    public void RemoveTile(int x, int y, bool DestroyVisual = true)
+    {   
+        if (!IsInsideMap(x, y))
+        return;
+
         int PosX = x + GridOffset;
         int PosY = y + GridOffset;
 
-        TileData Tile = Mapping[PosX].Colomn[PosY];
-        GameObject visual = VisualMapping[PosX].Objects[PosY];
+        if (DestroyVisual)
+        {
+            Destroy(VisualMapping[PosX].Objects[PosY]);
+        }
 
-        Destroy(visual);
         Mapping[PosX].Colomn[PosY] = null;
         VisualMapping[PosX].Objects[PosY] = null;
     }
-
     public void RemoveTile(string Id)
     {
         return;
@@ -156,6 +162,13 @@ public class TileLayout : MonoBehaviour
 
     public void MoveTile(int OldX, int OldY, int NewX, int NewY)
     {
+        if (!IsInsideMap(OldX, OldY) || !IsInsideMap(NewX, NewY))
+        {
+            print("Tile movement outside map");
+            return;
+        }
+
+        
         TileData Tile = GetTileAt(OldX, OldY);
 
         if (Tile == null)
@@ -168,15 +181,80 @@ public class TileLayout : MonoBehaviour
 
         GameObject Visual = VisualMapping[OldPosX].Objects[OldPosY];
 
-        RemoveTile(OldX, OldY);
+        RemoveTile(OldX, OldY, false);
+
         if (Occupied(NewX, NewY))
         {
             RemoveTile(NewX,NewY);
         }
 
-        SetTileAt(NewX, NewY, Tile, Visual);
+        SetTileAt(NewX, NewY, Tile, Visual, false);
     }
+    public void MoveFloor(int OffsetX, int OffsetY, TileData.Core Floor)
+    {
+        //This function was made with the help of AI of chatGPT
 
+        print("Floor Movement Activated");
+
+        if (Floor == TileData.Core.Unknown)
+            return;
+
+        for (int x = 0; x < GridSize; x++)
+        {
+            for (int y = 0; y < GridSize; y++)
+            {
+                TileData Tile = Mapping[x].Colomn[y];
+
+                if (Tile != null && Tile.FloorPosition == Floor)
+                {
+                    int NewX = x - GridOffset + OffsetX;
+                    int NewY = y - GridOffset + OffsetY;
+
+                    if (!IsInsideMap(NewX, NewY))
+                    {
+                        print("Floor cannot move outside the map");
+                        return;
+                    }
+
+                    TileData Destination = GetTileAt(NewX, NewY);
+
+                    if (Destination != null && Destination.FloorPosition != Floor)
+                    {
+                        print("Another tile is blocking the floor");
+                        return;
+                    }
+                }
+            }
+        }
+
+        for (int i = 0; i < GridSize; i++)
+        {
+            for (int j = 0; j < GridSize; j++)
+            {
+                int x = i;
+                int y = j;
+
+                if (OffsetX > 0){
+                    x = GridSize - 1 - i;
+                }
+
+                if (OffsetY > 0){
+                    y = GridSize - 1 - j;
+                }
+
+                TileData Tile = Mapping[x].Colomn[y];
+
+                if (Tile != null && Tile.FloorPosition == Floor)
+                {
+                    int WorldX = x - GridOffset;
+                    int WorldY = y - GridOffset;
+                    MoveTile(WorldX, WorldY, WorldX + OffsetX, WorldY + OffsetY);
+                }
+            }
+        }
+
+        UpdateVisual();
+    }
     public bool ForceTile(int x, int y)
     {
         TileData Tile = GetTileAt(x, y);
@@ -210,7 +288,6 @@ public class TileLayout : MonoBehaviour
         Visual.transform.rotation = Quaternion.Euler(0,0,-90 * Tile.Rotation);
 
     }
-
     public void UpdateVisual()
     {
         for (int x = 0; x < GridSize; x++)
@@ -247,8 +324,6 @@ public class TileLayout : MonoBehaviour
         int RandomIndex = Random.Range(0, Tiles.Count);
         return Tiles[RandomIndex];
     }
-    
-
     public TileData RandomFromList(TileData.Core Floor)
     {
         if (ForcedTile != null)
@@ -273,7 +348,6 @@ public class TileLayout : MonoBehaviour
         int RandomIndex = Random.Range(0, ValidTiles.Count);
         return ValidTiles[RandomIndex];
     }
-
     public TileData RandomNearBorder(TileData.Core Floor)
     {
 
@@ -321,7 +395,15 @@ public class TileLayout : MonoBehaviour
 
     return false;
     }
+    public bool IsInsideMap(int x, int y)
+    {
+        //This function was made with the help of AI of chatGPT for solving debugging
 
+        int PosX = x + GridOffset;
+        int PosY = y + GridOffset;
+
+        return PosX >= 0 && PosX < GridSize && PosY >= 0 && PosY < GridSize;
+    }
     public bool CheckManyDoors(TileData Tile)
     {
         if (Tile.DoorCount == 2)
