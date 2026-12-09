@@ -97,6 +97,9 @@ public class MessageReceiver : MonoBehaviour
             // Prints marker angle
             if (!m.visible || Time.time < nextPrint) return;
 
+            Vector3 w = cam.ViewportToWorldPoint(new Vector3(m.x, m.y, zDepth));
+            w.z = -1f;
+
             if (m.mode == "play")
             {
                 Debug.Log($"Play angle: {m.angle:F1}");
@@ -105,7 +108,8 @@ public class MessageReceiver : MonoBehaviour
             }
             else if (m.mode == "move")
             {
-                Debug.Log($"Move position: ({m.x:F3}, {m.y:F3})");
+                //Debug.Log($"Move position: ({m.x:F3}, {m.y:F3})");
+                Debug.Log($"Move position: ({w.x:F3}, {w.y:F3})");
                 nextPrint = Time.time + printInterval;
             }
 
@@ -142,7 +146,7 @@ public class MessageReceiver : MonoBehaviour
 Color ColorFor(string name) => name switch
     {
         "red"    => Color.red,
-        "green"  => Color.green,
+        "green"  => Color.white,
         "blue"   => Color.blue,
         "orange" => new Color(1f, 0.5f, 0f),
         "pink"   => new Color(1f, 0.4f, 0.7f),

@@ -192,7 +192,7 @@ namespace Rowlan.Fullscreen
             ApplyVSync();
 
             // Hide cursor if configured
-            ApplyCursorVisibility();
+            //ApplyCursorVisibility();
 
             // Persist state so FullscreenStateGuard can recover after domain reload
 #if UNITY_6000_5_OR_NEWER

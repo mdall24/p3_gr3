@@ -114,8 +114,8 @@ class MarkerTracker:
         vy = -uy                                         # y up, like Unity
         angle = math.degrees(math.atan2(-vx, vy)) % 360  # 0 = upright, CCW positive
 
-        x = (1.0 - cx / fw) if self.mirror_x else cx / fw
-        y = 1.0 - cy / fh
+        x = 1.0 - cx / fw        # same as colour pipeline after the 180° flip
+        y = cy / fh
         return {"id": mid, "x": x, "y": y, "angle": angle}
 
 

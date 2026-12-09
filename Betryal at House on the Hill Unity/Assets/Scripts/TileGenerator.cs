@@ -32,6 +32,7 @@ public class TileGenerator : MonoBehaviour
     private float ResetTimer;
     private Color Softgreen = new Color(0.4f, 0.8f, 0.4f, 1f);
     private Color Softred = new Color(0.9f, 0.4f, 0.4f, 1f);
+    private Color Softblue = new Color(0.4f, 0.4f, 0.8f, 1f);
    
     private void Start()
     {   
@@ -270,8 +271,6 @@ public class TileGenerator : MonoBehaviour
 
         print("Generated Tile:" + LastPlacedData.Id + " At position: (" + (x+Map.GridOffset) + ", " + (y+Map.GridOffset) + ")");
 
-        onPlacingTile?.Invoke(); // the '?' checks if anything is listening
-
         WaitingForPlacement = false;
         LastPlaced = null;
         LastPlacedData = null;
@@ -410,6 +409,8 @@ public class TileGenerator : MonoBehaviour
         LastPlaced = NewTile;
         LastPlacedData = SelectedTile;
         WaitingForPlacement = true;
+
+        onPlacingTile?.Invoke(); // the '?' checks if anything is listening
 
         UpdatePlacementColor(x,y);
     }
