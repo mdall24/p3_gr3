@@ -67,7 +67,7 @@ public class TileGenerator : MonoBehaviour
             {
                 GhostTile.Visibility(true);
                 GhostTile.UpdateGhostCycle();
-                if (TimerDelay() == true)
+                if (TimerDelay(Positions.Count) == true)
                 {
                     if (WaitingForPlacement)
                     { 
@@ -81,9 +81,9 @@ public class TileGenerator : MonoBehaviour
             }
         }
     }
-    private bool TimerDelay()
+    private bool TimerDelay(int number)
     {
-        Timer += Time.deltaTime;
+        Timer += (Time.deltaTime/number);
         if (Timer >= Delay)
         {
             print("Timer been confirmed");
