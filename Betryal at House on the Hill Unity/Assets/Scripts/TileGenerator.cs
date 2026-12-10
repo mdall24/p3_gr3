@@ -51,9 +51,6 @@ public class TileGenerator : MonoBehaviour
         } 
         TimerReset();
 
-
-        //Replacement for movement boardpiece detecting
-
         Vector3 MousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             MousePos.z = 0;
             int PosX = Mathf.RoundToInt(MousePos.x);

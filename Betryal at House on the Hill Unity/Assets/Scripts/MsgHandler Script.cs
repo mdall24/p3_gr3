@@ -24,6 +24,8 @@ public class MessageReceiver : MonoBehaviour
     public readonly Dictionary<int, Rigidbody2D> bodies = new();
 
     public float RotationAngle;
+
+    public Vector3 MovePosition;
     [SerializeField] int port = 5066;
 
     UdpClient client;
@@ -31,7 +33,9 @@ public class MessageReceiver : MonoBehaviour
     volatile bool running;
     readonly ConcurrentQueue<string> queue = new ConcurrentQueue<string>();
 
-    string lastMode = "";
+    public string lastMode = "";
+
+    public bool SwichedMode;
     float nextPrint;
 
     void Start()
@@ -92,6 +96,11 @@ public class MessageReceiver : MonoBehaviour
             {
                 lastMode = m.mode;
                 Debug.Log($"Mode: {m.mode}");
+                SwichedMode = true;
+            }
+            else
+            {
+                SwichedMode = false;
             }
 
             // Prints marker angle
@@ -109,6 +118,7 @@ public class MessageReceiver : MonoBehaviour
             else if (m.mode == "move")
             {
                 //Debug.Log($"Move position: ({m.x:F3}, {m.y:F3})");
+                MovePosition = new Vector3(w.x, w.y, 0);
                 Debug.Log($"Move position: ({w.x:F3}, {w.y:F3})");
                 nextPrint = Time.time + printInterval;
             }
