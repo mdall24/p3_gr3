@@ -18,10 +18,7 @@ public class TileGenerator : MonoBehaviour
     [SerializeField]
     private TileLayout Map;
 
-    private bool MoveMode = false;
-    private Vector3 OldPos;
-    private Vector3 NewPos;
-    private TileData.Core Floor;
+    public bool MoveMode = false;
 
     [SerializeField]
     private float Delay;
