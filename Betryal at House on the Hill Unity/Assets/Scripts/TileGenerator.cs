@@ -110,11 +110,11 @@ public class TileGenerator : MonoBehaviour
 
     void LateUpdate()
     {
-
         if(HasTriggered == true)
         {
             print("ResettingTriggered");
             HasTriggered = false;
+            return;
         }
         else
         {
