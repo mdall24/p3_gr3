@@ -85,6 +85,7 @@ public class TileGenerator : MonoBehaviour
     private bool TimerDelay()
     {
         if(HasTriggered != true){
+            HasTriggered = true;
             Timer += Time.deltaTime;
             if (Timer >= Delay)
             {
@@ -450,7 +451,7 @@ public class TileGenerator : MonoBehaviour
 
         if(Valid == true)
         {
-            Renderer.color = Softwhite;
+            Renderer.color = Softblue;
         } else {
             Renderer.color = Softred;
         }
