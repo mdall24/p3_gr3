@@ -1103,7 +1103,10 @@ MonoBehaviour:
   smoothing: 50
   zDepth: -1
   RotationAngle: 0
+  MovePosition: {x: 0, y: 0, z: 0}
   port: 5066
+  lastMode: 
+  SwichedMode: 0
 --- !u!4 &563330349
 Transform:
   m_ObjectHideFlags: 0
@@ -1134,6 +1137,7 @@ MonoBehaviour:
   PlayerDetection: {fileID: 563330348}
   TileGeneration: {fileID: 1151455401}
   PlayerMovement: {fileID: 563330351}
+  Map: {fileID: 1042683795}
 --- !u!114 &563330351
 MonoBehaviour:
   m_ObjectHideFlags: 0

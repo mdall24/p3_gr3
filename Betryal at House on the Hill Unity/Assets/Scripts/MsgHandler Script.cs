@@ -96,6 +96,7 @@ public class MessageReceiver : MonoBehaviour
             {
                 lastMode = m.mode;
                 Debug.Log($"Mode: {m.mode}");
+                
                 SwichedMode = true;
             }
             else

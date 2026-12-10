@@ -50,45 +50,6 @@ public class TileGenerator : MonoBehaviour
             }
         } 
         TimerReset();
-
-        Vector3 MousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            MousePos.z = 0;
-            int PosX = Mathf.RoundToInt(MousePos.x);
-            int PosY = Mathf.RoundToInt(MousePos.y);
-
-        if (Mouse.current.rightButton.wasPressedThisFrame)
-        {
-
-            if(WaitingForPlacement)
-            {
-                print("You dont have the braincells for multitasking....Finish your other task first");
-                return;
-            }
-
-            if(MoveMode == true)
-            {
-                MoveMode = false;
-                return;
-            }
-
-            if(Map.GetTileAt(PosX,PosY) == null){
-                return;
-            }
-
-            Floor = Map.GetTileAt(PosX,PosY).FloorPosition;
-            OldPos = new Vector3(PosX,PosY,0);
-            MoveMode = true;
-        }
-
-        if(MoveMode == true)
-        {
-            NewPos = new Vector3(PosX,PosY,0);
-            if(NewPos != OldPos)
-            {
-                Map.MoveFloor((int)NewPos.x - (int)OldPos.x, (int)NewPos.y - (int)OldPos.y, Floor);
-            }
-            OldPos = NewPos;
-        }
     }
     public void Action(List<Vector3> Positions)
     {

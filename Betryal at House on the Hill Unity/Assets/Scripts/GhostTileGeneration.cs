@@ -9,10 +9,6 @@ public class GhostTileGeneration : MonoBehaviour
     private float GhostCooldown = 0.2f;
 
     [SerializeField]
-
-    private FloorMovement FloorMovement;
-
-    [SerializeField]
     private TileLayout Map;
 
     void Start()
