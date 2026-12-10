@@ -19,7 +19,7 @@ cap.set(cv2.CAP_PROP_EXPOSURE, -5.5)
 # Color boundaries in HSV
 #purple = ([127, 70, 50], [158, 255, 255])
 #green = ([40, 70, 50], [70, 255, 255])
-purple = ([127, 90, 50], [158, 255, 255])
+purple = ([127, 80, 70], [157, 255, 255])
 
 MIN_AREA = 250
 MAX_MATCH_DIST = 0.08            # normalized; how far an object may move between frames
@@ -96,7 +96,7 @@ while cap.isOpened():
     detections = []
     contour_canvas = numpy.zeros_like(frame)
     for name, mask in masks.items():
-        #cleaned = cv2.morphologyEx(mask, cv2.MORPH_OPEN, (5,5))
+        #cleaned = cv2.morphologyEx(mask, cv2.MORPH_OPEN, (22,22))
         cleaned = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, (22,22))
         cleaned = mask
         contours, _ = cv2.findContours(cleaned, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
