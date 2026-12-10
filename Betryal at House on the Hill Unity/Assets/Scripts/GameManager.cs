@@ -28,6 +28,11 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        
+    }
+
+    void Update()
+    {
         Positions.Clear();
         foreach (var kv in PlayerDetection.bodies)
         {
@@ -43,10 +48,6 @@ public class GameManager : MonoBehaviour
             RotationTargetHigh = Angle + 90;
             RotationTargetLow = Angle - 90;
         }
-    }
-
-    void Update()
-    {
         PlayerMovement.UpdatePositions(Positions);
         PlayerMovement.CheckPositions();
 

@@ -68,7 +68,7 @@ public class TileGenerator : MonoBehaviour
             {
                 GhostTile.Visibility(true);
                 GhostTile.UpdateGhostCycle();
-                print(HasTriggered);
+                //print("HasTriggered " + HasTriggered);
                 if (TimerDelay() == true)
                 {
                     if (WaitingForPlacement)
@@ -110,16 +110,14 @@ public class TileGenerator : MonoBehaviour
 
     void LateUpdate()
     {
+        if (HasTriggered == false) TimerReset();
         if(HasTriggered == true)
         {
             print("ResettingTriggered");
             HasTriggered = false;
             return;
         }
-        else
-        {
-            TimerReset();
-        }
+        
     }
     public TileData.Core CalculateFloor(int x, int y)
     {
@@ -454,7 +452,7 @@ public class TileGenerator : MonoBehaviour
 
         if(Valid == true)
         {
-            Renderer.color = Softblue;
+            Renderer.color = Softwhite;
         } else {
             Renderer.color = Softred;
         }
