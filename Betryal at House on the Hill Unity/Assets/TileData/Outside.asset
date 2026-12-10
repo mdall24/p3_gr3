@@ -18,7 +18,7 @@ MonoBehaviour:
   UpperFloor: 0
   Basement: 0
   DoorCount: 1
-  NDoor: 1
+  NDoor: 0
   EDoor: 0
   SDoor: 0
   WDoor: 0

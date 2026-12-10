@@ -2554,8 +2554,9 @@ MonoBehaviour:
         m_CallState: 2
   GhostTile: {fileID: 454856149}
   Map: {fileID: 1042683795}
+  MoveMode: 0
   Delay: 2
-  ResetTimerDelay: 3
+  ResetTimerDelay: 0.5
 --- !u!4 &1151455402
 Transform:
   m_ObjectHideFlags: 0
