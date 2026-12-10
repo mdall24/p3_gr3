@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
 using Unity.Collections;
+using Unity.VisualScripting;
 
 public class TileGenerator : MonoBehaviour
 {
@@ -23,11 +24,12 @@ public class TileGenerator : MonoBehaviour
     [SerializeField]
     private float Delay;
     private float Timer;
+    private bool HasTriggered = false; 
 
     [SerializeField]
     private float ResetTimerDelay;
     private float ResetTimer;
-    private Color Softgreen = new Color(0.4f, 0.8f, 0.4f, 1f);
+    private Color Softwhite = new Color(1f, 1f, 1f, 1f);
     private Color Softred = new Color(0.9f, 0.4f, 0.4f, 1f);
     private Color Softblue = new Color(0.4f, 0.4f, 0.8f, 1f);
    
@@ -46,7 +48,6 @@ public class TileGenerator : MonoBehaviour
                 Rotate();
             }
         } 
-        TimerReset();
     }
     public void Action(List<Vector3> Positions)
     {
@@ -67,7 +68,7 @@ public class TileGenerator : MonoBehaviour
             {
                 GhostTile.Visibility(true);
                 GhostTile.UpdateGhostCycle();
-                if (TimerDelay(Positions.Count) == true)
+                if (TimerDelay() == true)
                 {
                     if (WaitingForPlacement)
                     { 
@@ -81,14 +82,16 @@ public class TileGenerator : MonoBehaviour
             }
         }
     }
-    private bool TimerDelay(int number)
+    private bool TimerDelay()
     {
-        Timer += (Time.deltaTime/number);
-        if (Timer >= Delay)
-        {
-            print("Timer been confirmed");
-            Timer = 0;
-            return true;
+        if(HasTriggered != true){
+            Timer += Time.deltaTime;
+            if (Timer >= Delay)
+            {
+                print("Timer been confirmed");
+                Timer = 0;
+                return true;
+            }
         }
         return false;
     }
@@ -101,7 +104,18 @@ public class TileGenerator : MonoBehaviour
             ResetTimer = 0;
             print("Reset Timer");
         }
-        
+    }
+
+    void LateUpdate()
+    {
+        if(HasTriggered == true)
+        {
+            HasTriggered = false;
+        }
+        else
+        {
+            TimerReset();
+        }
     }
     public TileData.Core CalculateFloor(int x, int y)
     {
@@ -436,7 +450,7 @@ public class TileGenerator : MonoBehaviour
 
         if(Valid == true)
         {
-            Renderer.color = Softgreen;
+            Renderer.color = Softwhite;
         } else {
             Renderer.color = Softred;
         }
