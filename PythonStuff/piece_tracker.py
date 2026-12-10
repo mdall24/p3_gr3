@@ -19,7 +19,7 @@ cap.set(cv2.CAP_PROP_EXPOSURE, -5.5)
 # Color boundaries in HSV
 #purple = ([127, 70, 50], [158, 255, 255])
 #green = ([40, 70, 50], [70, 255, 255])
-purple = ([127, 100, 50], [158, 255, 255])
+purple = ([127, 90, 50], [158, 255, 255])
 
 MIN_AREA = 250
 MAX_MATCH_DIST = 0.08            # normalized; how far an object may move between frames
