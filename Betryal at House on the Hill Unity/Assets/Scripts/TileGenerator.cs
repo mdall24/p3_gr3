@@ -68,6 +68,7 @@ public class TileGenerator : MonoBehaviour
             {
                 GhostTile.Visibility(true);
                 GhostTile.UpdateGhostCycle();
+                print(HasTriggered);
                 if (TimerDelay() == true)
                 {
                     if (WaitingForPlacement)
@@ -84,7 +85,7 @@ public class TileGenerator : MonoBehaviour
     }
     private bool TimerDelay()
     {
-        if(HasTriggered != true){
+        if(HasTriggered == false){
             HasTriggered = true;
             Timer += Time.deltaTime;
             if (Timer >= Delay)
@@ -109,8 +110,10 @@ public class TileGenerator : MonoBehaviour
 
     void LateUpdate()
     {
+
         if(HasTriggered == true)
         {
+            print("ResettingTriggered");
             HasTriggered = false;
         }
         else
