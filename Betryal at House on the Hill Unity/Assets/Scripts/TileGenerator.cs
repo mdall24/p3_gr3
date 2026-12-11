@@ -31,7 +31,7 @@ public class TileGenerator : MonoBehaviour
     private float ResetTimer;
     private Color Softwhite = new Color(1f, 1f, 1f, 1f);
     private Color Softred = new Color(0.9f, 0.4f, 0.4f, 1f);
-    private Color Softblue = new Color(0.4f, 0.4f, 0.8f, 1f);
+    private Color Softblue = new Color(0.2f, 0.2f, 0.8f, 1f);
    
     private void Start()
     {   
@@ -452,7 +452,7 @@ public class TileGenerator : MonoBehaviour
 
         if(Valid == true)
         {
-            Renderer.color = Softwhite;
+            Renderer.color = Softblue;
         } else {
             Renderer.color = Softred;
         }

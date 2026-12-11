@@ -75,6 +75,7 @@ public class GameManager : MonoBehaviour
     {
         int PosX = Mathf.RoundToInt(PlayerDetection.MovePosition.x);
         int PosY = Mathf.RoundToInt(PlayerDetection.MovePosition.y);
+        PosY = PosY * -1;
 
 
         if(TileGeneration.WaitingForPlacement)
