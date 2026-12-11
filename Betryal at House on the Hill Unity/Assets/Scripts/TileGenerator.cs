@@ -42,35 +42,15 @@ public class TileGenerator : MonoBehaviour
     {
         if (WaitingForPlacement)
         {   
+            GhostTile.Visibility(false);
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
                 Rotate();
             }
         } 
-
-        Vector3 MousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        MousePos.z = 0;
-        int PosX = Mathf.RoundToInt(MousePos.x);
-        int PosY = Mathf.RoundToInt(MousePos.y);
-
-        if (Mouse.current.rightButton.wasPressedThisFrame)
-        {
-            if (WaitingForPlacement)
-            { 
-            ConfirmPlacement();
-            }
-            else
-            { 
-            GenerateTile(PosX, PosY);
-            }
-        }
-
-        
     }
     public void Action(List<Vector3> Positions)
     {
-        GhostTile.SetGhostCount(Positions.Count);
-
         for(int i = 0; i < Positions.Count; i++)
         {
             Vector3 Position = Positions[i];
@@ -78,15 +58,16 @@ public class TileGenerator : MonoBehaviour
             int PosY = Mathf.RoundToInt(Position.y);
             
             bool IsOccupied = Map.Occupied(PosX,PosY);
-            GhostTile.UpdatePosition(i, PosX, PosY);
+            GhostTile.UpdatePosition(PosX, PosY);
             
             if (IsOccupied || IsPendingAt(PosX,PosY))
             {
-                GhostTile.Visibility(i,false);
+                GhostTile.Visibility(false);
             }
             else
             {
-                GhostTile.Visibility(i,true);
+                GhostTile.Visibility(true);
+                GhostTile.UpdateGhostCycle();
                 //print("HasTriggered " + HasTriggered);
                 if (TimerDelay() == true)
                 {
@@ -99,15 +80,8 @@ public class TileGenerator : MonoBehaviour
                     GenerateTile(PosX, PosY);
                     }
                 }
-
-                if (IsPendingAt(PosX, PosY))
-                {
-                    GhostTile.Visibility(i, false);
-                }
             }
         }
-
-        GhostTile.UpdateGhostCycle();
     }
     private bool TimerDelay()
     {
