@@ -17,9 +17,13 @@ public class PointTest : MonoBehaviour
     private bool isVisible;
     private Vector3 mouseWorldPos;
     private Rigidbody2D trueRig;
+    private float totalX, totalY;
+    private int repeats;
 
     void Start()
     {
+        repeats = 10;
+
         visibleCurser = Instantiate(objectPrefab);
         visibleCurser.SetActive(false);
         isVisible = false;
@@ -66,19 +70,27 @@ public class PointTest : MonoBehaviour
                 //     Debug.Log($"balls is stored in the p: {rb.Value.position}");
                 //     }
                 // }
-                StartCoroutine(pointsCoroutine());
+                StartCoroutine(pointsCoroutine(repeats));
             }
         }
     }
 
-        private IEnumerator pointsCoroutine()
+    private IEnumerator pointsCoroutine(int r)
     {
-        for (int i = 0; i < 10; i++){
+        for (int i = 0; i < r; i++){
             foreach (var rb in messageReceiver.bodies) {
                 Debug.Log($"Tracked ingame position: {rb.Value.position}");
+                totalX += rb.Value.position.x;
+                totalY += rb.Value.position.y;
                 
                 yield return new WaitForSeconds(0.1f); //yield on a new YieldInstruction that waits for "x" seconds.
             }
         }
+        float genX = totalX/r;
+        float genY = totalY/r;
+
+        Debug.Log($"Absolute Difference: ({Mathf.Abs(genX-trueRig.position.x)}, {Mathf.Abs(genY-trueRig.position.y)})"); //(Absolute Difference: |Measured-Exact|)
+        totalX = 0; 
+        totalY = 0;
     }
 }
