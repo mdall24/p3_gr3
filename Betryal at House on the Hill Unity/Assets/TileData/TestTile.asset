@@ -12,19 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9625408a707afc94ca2f4006fc8d2f99, type: 3}
   m_Name: TestTile
   m_EditorClassIdentifier: Assembly-CSharp::TileData
-  Id: 
-  Sprite: {fileID: 0}
-  GroundFloor: 0
-  UpperFloor: 0
-  Basement: 0
-  DoorCount: 0
-  NDoor: 0
-  EDoor: 0
-  SDoor: 0
-  WDoor: 0
-  Name: 
-  Description: 
-  Symbol: {fileID: 0}
+  Id: Tile_Error_3
+  Sprite: {fileID: 366254851, guid: 8e1469d13e12b2f4584b46576107b72b, type: 3}
+  GroundFloor: 1
+  UpperFloor: 1
+  Basement: 1
+  DoorCount: 4
+  NDoor: 1
+  EDoor: 1
+  SDoor: 1
+  WDoor: 1
+  Name: TestTile
+  Description: U cheater
+  Symbol: {fileID: 3729479831646627986, guid: 2ecb0cdd54374844db28e512cbdd37ee, type: 3}
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
   Rotation: 0

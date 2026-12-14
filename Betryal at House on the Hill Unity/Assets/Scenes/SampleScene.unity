@@ -2378,6 +2378,7 @@ MonoBehaviour:
   ErrorTiles:
   - {fileID: 11400000, guid: 8feed83ec56c1284cb1a8519f47f26ec, type: 2}
   - {fileID: 11400000, guid: b90278ea2ae1ab147839df6dfe8414e7, type: 2}
+  - {fileID: 11400000, guid: a806e1b8106da7445b13873c5a503d89, type: 2}
   ForcedTile: {fileID: 0}
   GridOffset: 12
   GridSize: 25

@@ -107,7 +107,7 @@ public class MessageReceiver : MonoBehaviour
             // Prints marker angle
             if (!m.visible || Time.time < nextPrint) return;
 
-            Vector3 w = cam.ViewportToWorldPoint(new Vector3(m.x, 1f - m.y, zDepth));
+            Vector3 w = cam.ViewportToWorldPoint(new Vector3(m.x, m.y, zDepth));
             w.z = -1f;
 
 
