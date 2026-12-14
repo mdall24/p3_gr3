@@ -18,7 +18,7 @@ cap.set(cv2.CAP_PROP_EXPOSURE, -5.5)
 
 # Color boundaries in HSV
 #purple = ([127, 70, 50], [158, 255, 255])
-green = ([40, 70, 50], [70, 255, 255])
+green = ([40, 65, 180], [75, 255, 255])
 #purple = ([127, 80, 70], [157, 255, 255])
 
 MIN_AREA = 250
