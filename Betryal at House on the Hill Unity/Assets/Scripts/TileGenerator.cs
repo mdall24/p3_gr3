@@ -121,7 +121,7 @@ public class TileGenerator : MonoBehaviour
         {
             Timer = 0;
             ResetTimer = 0;
-            print("Reset Timer");
+            //print("Reset Timer");
         }
     }
 
@@ -130,7 +130,7 @@ public class TileGenerator : MonoBehaviour
         if (HasTriggered == false) TimerReset();
         if(HasTriggered == true)
         {
-            print("ResettingTriggered");
+            //print("ResettingTriggered");
             HasTriggered = false;
             return;
         }

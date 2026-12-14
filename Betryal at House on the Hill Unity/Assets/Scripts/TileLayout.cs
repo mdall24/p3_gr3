@@ -85,7 +85,7 @@ public class TileLayout : MonoBehaviour
             }
 
         }
-        print( ValidUpper + " " + ValidGround + " " + ValidBasement);
+        //print( ValidUpper + " " + ValidGround + " " + ValidBasement);
         UITiles.GernerateInterface(Tiles.Count, ValidUpper, ValidGround, ValidBasement);
     }
 
