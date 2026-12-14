@@ -18,8 +18,8 @@ cap.set(cv2.CAP_PROP_EXPOSURE, -5.5)
 
 # Color boundaries in HSV
 #purple = ([127, 70, 50], [158, 255, 255])
-#green = ([40, 70, 50], [70, 255, 255])
-purple = ([127, 80, 70], [157, 255, 255])
+green = ([40, 70, 50], [70, 255, 255])
+#purple = ([127, 80, 70], [157, 255, 255])
 
 MIN_AREA = 250
 MAX_MATCH_DIST = 0.08            # normalized; how far an object may move between frames
@@ -88,8 +88,8 @@ while cap.isOpened():
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
     masks = {
-        "purple":   cv2.inRange(hsv, *rng(purple)),
-        #"green":   cv2.inRange(hsv, *rng(green)),
+        #"purple":   cv2.inRange(hsv, *rng(purple)),
+        "green":   cv2.inRange(hsv, *rng(green)),
     }
 
     fh, fw = frame.shape[:2]
@@ -129,7 +129,7 @@ while cap.isOpened():
     sock.sendto(json.dumps(payload).encode(), address)
 
     # --- Debug windows ---
-    combined_mask = masks["purple"]
+    combined_mask = masks["green"]
     cv2.imshow("Smooth Map", contour_canvas)
     cv2.imshow("Masks", combined_mask)
     cv2.imshow("Plane calibrated", raw)

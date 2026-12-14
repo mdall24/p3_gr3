@@ -104,7 +104,7 @@ public class TileGenerator : MonoBehaviour
         {
             Timer = 0;
             ResetTimer = 0;
-            print("Reset Timer");
+            //print("Reset Timer");
         }
     }
 
@@ -113,7 +113,7 @@ public class TileGenerator : MonoBehaviour
         if (HasTriggered == false) TimerReset();
         if(HasTriggered == true)
         {
-            print("ResettingTriggered");
+            //print("ResettingTriggered");
             HasTriggered = false;
             return;
         }
@@ -393,7 +393,7 @@ public class TileGenerator : MonoBehaviour
             {
                 if(x == 0 || x == 24 || y == 5 || y == 19)
                 {
-                    print(Map.Mapping[x].Colomn.Count);
+                    //print(Map.Mapping[x].Colomn.Count);
                     TileData BorderTile = Map.ErrorTiles[0];
                     GameObject NewTile = Instantiate(TilePrefap);
                     SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
