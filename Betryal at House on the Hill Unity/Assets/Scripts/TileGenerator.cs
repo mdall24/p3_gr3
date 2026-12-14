@@ -48,6 +48,23 @@ public class TileGenerator : MonoBehaviour
                 Rotate();
             }
         } 
+
+        Vector3 MousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        MousePos.z = 0;
+        int PosX = Mathf.RoundToInt(MousePos.x);
+        int PosY = Mathf.RoundToInt(MousePos.y);
+
+        if (Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            if (WaitingForPlacement)
+            { 
+            ConfirmPlacement();
+            }
+            else
+            { 
+            GenerateTestTile(PosX,PosY);
+            }
+        }
     }
     public void Action(List<Vector3> Positions)
     {
@@ -385,6 +402,19 @@ public class TileGenerator : MonoBehaviour
 
         UpdatePlacementColor(x,y);
     }
+
+    private void GenerateTestTile(int x, int y)
+    {
+        TileData TestTile = Instantiate(Map.ErrorTiles[2]);
+        TestTile.FloorPosition = TileData.Core.GroundFloorCore;
+
+        GameObject NewTile = Instantiate(TilePrefap);
+        SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
+        Renderer.sprite = TestTile.Sprite;
+
+        Map.SetTileAt(x,y,TestTile,NewTile);
+        ConfirmPlacement();
+    }
     public void GenerateBorder()
     {
         for (int x = 0; x < Map.Mapping.Count; x++)
@@ -393,7 +423,6 @@ public class TileGenerator : MonoBehaviour
             {
                 if(x == 0 || x == 24 || y == 5 || y == 19)
                 {
-                    print(Map.Mapping[x].Colomn.Count);
                     TileData BorderTile = Map.ErrorTiles[0];
                     GameObject NewTile = Instantiate(TilePrefap);
                     SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
