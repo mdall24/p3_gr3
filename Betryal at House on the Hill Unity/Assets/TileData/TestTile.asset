@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TestTile
   m_EditorClassIdentifier: Assembly-CSharp::TileData
   Id: Tile_Error_3
-  Sprite: {fileID: 366254851, guid: 8e1469d13e12b2f4584b46576107b72b, type: 3}
+  Sprite: {fileID: 21300000, guid: 9f688f5cc7cc490488f8abada4287bdf, type: 3}
   GroundFloor: 1
   UpperFloor: 1
   Basement: 1
