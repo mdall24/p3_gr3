@@ -22,6 +22,10 @@ MonoBehaviour:
   EDoor: 1
   SDoor: 0
   WDoor: 1
+  Name: TOWER
+  Description: You must attempt a Might roll of 3+ to cross. If you fail, you stop
+    moving.
+  Symbol: {fileID: -4014893992560185162, guid: 8da31b142c2832f42a2e3e81e5cfb064, type: 3}
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
   Rotation: 0

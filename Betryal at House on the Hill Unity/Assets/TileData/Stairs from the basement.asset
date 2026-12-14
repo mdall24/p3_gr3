@@ -22,6 +22,9 @@ MonoBehaviour:
   EDoor: 0
   SDoor: 1
   WDoor: 0
+  Name: STAIRS FROM BASEMENT
+  Description: Leads to and from Foyer.
+  Symbol: {fileID: -2846077000304312113, guid: 4183ab5c3306a2c4e9ec2d47df4a976f, type: 3}
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
   Rotation: 0

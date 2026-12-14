@@ -17,7 +17,9 @@ cap.set(cv2.CAP_PROP_AUTO_EXPOSURE, 0)
 cap.set(cv2.CAP_PROP_EXPOSURE, -5.5)
 
 # Color boundaries in HSV
-purple = ([127, 50, 50], [153, 255, 255])
+#purple = ([127, 70, 50], [158, 255, 255])
+green = ([40, 65, 180], [75, 255, 255])
+#purple = ([127, 80, 70], [157, 255, 255])
 
 MIN_AREA = 250
 MAX_MATCH_DIST = 0.08            # normalized; how far an object may move between frames
@@ -86,14 +88,15 @@ while cap.isOpened():
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
 
     masks = {
-        "purple":   cv2.inRange(hsv, *rng(purple)),
+        #"purple":   cv2.inRange(hsv, *rng(purple)),
+        "green":   cv2.inRange(hsv, *rng(green)),
     }
 
     fh, fw = frame.shape[:2]
     detections = []
     contour_canvas = numpy.zeros_like(frame)
     for name, mask in masks.items():
-        #cleaned = cv2.morphologyEx(mask, cv2.MORPH_OPEN, (5,5))
+        #cleaned = cv2.morphologyEx(mask, cv2.MORPH_OPEN, (22,22))
         cleaned = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, (22,22))
         cleaned = mask
         contours, _ = cv2.findContours(cleaned, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -126,9 +129,10 @@ while cap.isOpened():
     sock.sendto(json.dumps(payload).encode(), address)
 
     # --- Debug windows ---
-    combined_mask = masks["purple"]
+    combined_mask = masks["green"]
     cv2.imshow("Smooth Map", contour_canvas)
     cv2.imshow("Masks", combined_mask)
+    cv2.imshow("Plane calibrated", raw)
     preview = marker_tracker.draw_debug(raw.copy())
     cv2.putText(preview, calib.status, (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
     cv2.imshow("preview", preview)

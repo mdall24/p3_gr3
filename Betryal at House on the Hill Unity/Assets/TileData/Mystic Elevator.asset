@@ -22,6 +22,11 @@ MonoBehaviour:
   EDoor: 0
   SDoor: 0
   WDoor: 0
+  Name: MYSTIC ELEVATOR
+  Description: 'Once per turn, roll 2 dice and move this room nect to any open door
+    on: \n     4: Any floor \n     3: Upper floor \n     2: Ground floor \n     1:
+    Basement \n     0: Basement, then take 1 die of physical damage'
+  Symbol: {fileID: -2846077000304312113, guid: 4183ab5c3306a2c4e9ec2d47df4a976f, type: 3}
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
   Rotation: 0

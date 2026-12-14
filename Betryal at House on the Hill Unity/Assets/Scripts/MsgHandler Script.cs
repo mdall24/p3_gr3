@@ -7,6 +7,8 @@ using System.Threading;
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine.Assertions.Must;
 
 
 public class MessageReceiver : MonoBehaviour
@@ -20,6 +22,10 @@ public class MessageReceiver : MonoBehaviour
     readonly Dictionary<int, GameObject> spawned = new();
     readonly Dictionary<int, Vector3> targets = new();
     public readonly Dictionary<int, Rigidbody2D> bodies = new();
+
+    public float RotationAngle;
+
+    public Vector3 MovePosition;
     [SerializeField] int port = 5066;
 
     UdpClient client;
@@ -27,7 +33,9 @@ public class MessageReceiver : MonoBehaviour
     volatile bool running;
     readonly ConcurrentQueue<string> queue = new ConcurrentQueue<string>();
 
-    string lastMode = "";
+    public string lastMode = "";
+
+    public bool SwichedMode;
     float nextPrint;
 
     void Start()
@@ -88,23 +96,36 @@ public class MessageReceiver : MonoBehaviour
             {
                 lastMode = m.mode;
                 Debug.Log($"Mode: {m.mode}");
+                
+                SwichedMode = true;
+            }
+            else
+            {
+                SwichedMode = false;
             }
 
             // Prints marker angle
             if (!m.visible || Time.time < nextPrint) return;
 
+            Vector3 w = cam.ViewportToWorldPoint(new Vector3(m.x, m.y, zDepth));
+            w.z = -1f;
+
+
             if (m.mode == "play")
             {
                 Debug.Log($"Play angle: {m.angle:F1}");
+                RotationAngle = m.angle;
                 nextPrint = Time.time + printInterval;
             }
             else if (m.mode == "move")
             {
-                Debug.Log($"Move position: ({m.x:F3}, {m.y:F3})");
+                //Debug.Log($"Move position: ({m.x:F3}, {m.y:F3})");
+                MovePosition = new Vector3(w.x, w.y, 0);
+                Debug.Log($"Move position: ({w.x:F3}, {w.y:F3})");
                 nextPrint = Time.time + printInterval;
             }
-    }
 
+    }
     void HandleObjects(ObjectsMsg msg)
 {
     if (cam == null) cam = Camera.main;
@@ -137,7 +158,7 @@ public class MessageReceiver : MonoBehaviour
 Color ColorFor(string name) => name switch
     {
         "red"    => Color.red,
-        "green"  => Color.green,
+        "green"  => Color.white,
         "blue"   => Color.blue,
         "orange" => new Color(1f, 0.5f, 0f),
         "pink"   => new Color(1f, 0.4f, 0.7f),
@@ -151,6 +172,8 @@ void FixedUpdate()
         var rb = kv.Value;
         Vector3 next = Vector3.Lerp(rb.position, targets[kv.Key],
                                     1f - Mathf.Exp(-smoothing * Time.fixedDeltaTime));
+        //next = new Vector3(next.x * 1.01f, next.y * 1.05f, next.z);
+        next = new Vector3(next.x, next.y, next.z);
         rb.MovePosition(next);
     }
 }

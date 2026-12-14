@@ -1,3 +1,5 @@
 ﻿<Solution>
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Rowlan.Fullscreen.Runtime.csproj" />
+  <Project Path="Rowlan.Fullscreen.Editor.csproj" />
 </Solution>

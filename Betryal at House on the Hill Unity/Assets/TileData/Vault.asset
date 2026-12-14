@@ -22,6 +22,9 @@ MonoBehaviour:
   EDoor: 0
   SDoor: 0
   WDoor: 0
+  Name: VAULT
+  Description: You can attempt a Knowledge roll of 6+ to open and empty the vault.
+  Symbol: {fileID: 3729479831646627986, guid: 2ecb0cdd54374844db28e512cbdd37ee, type: 3}
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
   Rotation: 0

@@ -22,6 +22,10 @@ MonoBehaviour:
   EDoor: 0
   SDoor: 1
   WDoor: 0
+  Name: GALLERY
+  Description: You can shoose to fall to the Ballroom if it's in the house. It you
+    do, take 1 die of physical damage.
+  Symbol: {fileID: 2818529408157996817, guid: a9108308f70d8df438eaac85d8c305a1, type: 3}
   FloorPosition: 0
   pos: {x: 0, y: 0, z: 0}
   Rotation: 0
