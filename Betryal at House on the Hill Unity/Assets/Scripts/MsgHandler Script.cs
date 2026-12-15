@@ -113,7 +113,7 @@ public class MessageReceiver : MonoBehaviour
 
             if (m.mode == "play")
             {
-                Debug.Log($"Play angle: {m.angle:F1}");
+                //Debug.Log($"Play angle: {m.angle:F1}");
                 RotationAngle = m.angle;
                 nextPrint = Time.time + printInterval;
             }

@@ -71,7 +71,7 @@ def update_tracks(detections):
 
 while cap.isOpened():
     ok, raw = cap.read()
-    ok, origin = cap.read()
+    #ok, origin = cap.read()
     if not ok:
         break
 
@@ -134,7 +134,7 @@ while cap.isOpened():
     cv2.imshow("Smooth Map", contour_canvas)
     cv2.imshow("Masks", combined_mask)
     #cv2.imshow("Plane calibrated", raw)
-    cv2.imshow("Not calibrated", origin)
+    #cv2.imshow("Not calibrated", origin)
     preview = marker_tracker.draw_debug(raw.copy())
     cv2.putText(preview, calib.status, (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
     cv2.imshow("preview", preview)

@@ -88,6 +88,7 @@ public class GameManager : MonoBehaviour
         }
 
         Floor = Map.GetTileAt(PosX,PosY).FloorPosition;
+        print(Floor);
         OldPos = new Vector3(PosX,PosY,0);
         MoveMode = true;
         TileGeneration.MoveMode = MoveMode;
