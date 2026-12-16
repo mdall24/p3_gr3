@@ -381,7 +381,7 @@ public class TileGenerator : MonoBehaviour
             return;
         }
 
-
+        print("Upper Capability: " + SelectedTile.UpperFloor + " Ground Capability: " + SelectedTile.GroundFloor + " Basement Capability: " + SelectedTile.Basement);
 
         GameObject NewTile = Instantiate(TilePrefap);
         SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
@@ -423,6 +423,7 @@ public class TileGenerator : MonoBehaviour
             {
                 if(x == 0 || x == 24 || y == 5 || y == 19)
                 {
+                    //print(Map.Mapping[x].Colomn.Count);
                     TileData BorderTile = Map.ErrorTiles[0];
                     GameObject NewTile = Instantiate(TilePrefap);
                     SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();
