@@ -381,7 +381,7 @@ public class TileGenerator : MonoBehaviour
             return;
         }
 
-        print("Upper Capability: " + SelectedTile.UpperFloor + " Ground Capability: " + SelectedTile.GroundFloor + " Basement Capability: " + SelectedTile.Basement);
+        print("Upper Capability: " + SelectedTile.UpperFloor+ "/" + " Ground Capability: " + SelectedTile.GroundFloor + "/" + " Basement Capability: " + SelectedTile.Basement);
 
         GameObject NewTile = Instantiate(TilePrefap);
         SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();

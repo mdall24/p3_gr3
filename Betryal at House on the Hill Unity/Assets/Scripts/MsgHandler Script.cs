@@ -121,7 +121,7 @@ public class MessageReceiver : MonoBehaviour
             {
                 //Debug.Log($"Move position: ({m.x:F3}, {m.y:F3})");
                 MovePosition = new Vector3(w.x, w.y, 0);
-                Debug.Log($"Move position: ({w.x:F3}, {w.y:F3})");
+                //Debug.Log($"Move position: ({w.x:F3}, {w.y:F3})");
                 nextPrint = Time.time + printInterval;
             }
 

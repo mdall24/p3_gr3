@@ -50,7 +50,7 @@ public class PlayerMovement : MonoBehaviour
             
             if(Match == false)
             {
-                print("PlayerMovement Detected");
+                //print("PlayerMovement Detected");
                 int PosX = Mathf.RoundToInt(PlayerPositions[i].x);
                 int PosY = Mathf.RoundToInt(PlayerPositions[i].y);
                 Description.GetSetLastTileData(PosX, PosY);
