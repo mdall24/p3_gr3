@@ -1,7 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System;
-using UnityEditor.Rendering;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -20,7 +18,6 @@ public class PlayerMovement : MonoBehaviour
     {
         
     }
-
     // Update is called once per frame
     public void UpdatePositions(List<Vector3> Positions)
     {  
@@ -34,7 +31,6 @@ public class PlayerMovement : MonoBehaviour
             PlayerPositions.Add(new Vector3(PosX,PosY,0));
         }
     }
-
     public bool CheckPositions()
     {  
         for(int i = 0; i < PlayerPositions.Count; i++)
@@ -50,7 +46,7 @@ public class PlayerMovement : MonoBehaviour
             
             if(Match == false)
             {
-                //print("PlayerMovement Detected");
+                print("PlayerMovement Detected");
                 int PosX = Mathf.RoundToInt(PlayerPositions[i].x);
                 int PosY = Mathf.RoundToInt(PlayerPositions[i].y);
                 Description.GetSetLastTileData(PosX, PosY);

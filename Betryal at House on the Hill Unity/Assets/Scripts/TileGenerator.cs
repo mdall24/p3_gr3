@@ -2,8 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
-using Unity.Collections;
-using Unity.VisualScripting;
 
 public class TileGenerator : MonoBehaviour
 {
@@ -40,6 +38,7 @@ public class TileGenerator : MonoBehaviour
     }
     public void Update()
     {
+        /*
         if (WaitingForPlacement)
         {   
             GhostTile.Visibility(false);
@@ -65,6 +64,7 @@ public class TileGenerator : MonoBehaviour
             GenerateTestTile(PosX,PosY);
             }
         }
+        */
     }
     public void Action(List<Vector3> Positions)
     {
@@ -124,7 +124,6 @@ public class TileGenerator : MonoBehaviour
             //print("Reset Timer");
         }
     }
-
     void LateUpdate()
     {
         if (HasTriggered == false) TimerReset();
@@ -381,7 +380,7 @@ public class TileGenerator : MonoBehaviour
             return;
         }
 
-        print("Upper Capability: " + SelectedTile.UpperFloor+ "/" + " Ground Capability: " + SelectedTile.GroundFloor + "/" + " Basement Capability: " + SelectedTile.Basement);
+        print("Upper Capability: " + SelectedTile.UpperFloor + " Ground Capability: " + SelectedTile.GroundFloor + " Basement Capability: " + SelectedTile.Basement);
 
         GameObject NewTile = Instantiate(TilePrefap);
         SpriteRenderer Renderer = NewTile.GetComponent<SpriteRenderer>();

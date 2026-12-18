@@ -15,13 +15,11 @@ public class GhostTileGeneration : MonoBehaviour
     {
         GenerateTile();
     }
-
     // Update is called once per frame
     void Update()
     {
         
     }
-
     public void GenerateTile()
     {
         if (GhostPrefap == null)
@@ -31,7 +29,6 @@ public class GhostTileGeneration : MonoBehaviour
         }
         GhostTile = Instantiate(GhostPrefap);
     }
-
     public void UpdatePosition(int x, int y)
     {
         Vector3 Pos = new Vector3(x,y,0);
@@ -48,8 +45,6 @@ public class GhostTileGeneration : MonoBehaviour
         }
         return false;
     }
-
-
     public void UpdateGhostSprite(TileData Tile)
     {
         SpriteRenderer Renderer = GhostTile.GetComponent<SpriteRenderer>();

@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.Tilemaps;
 
 public class TileLayout : MonoBehaviour
 {
@@ -14,7 +13,6 @@ public class TileLayout : MonoBehaviour
     
     public class VisualColumn
     {
-        
         public List<GameObject> Objects = new List<GameObject>();
     }
 
@@ -320,7 +318,6 @@ public class TileLayout : MonoBehaviour
     
     public TileData RandomFromList()
     {
-
         int RandomIndex = Random.Range(0, Tiles.Count);
         return Tiles[RandomIndex];
     }
